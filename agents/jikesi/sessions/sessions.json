@@ -587,7 +587,7 @@
   },
   "agent:jikesi:feishu:direct:ou_7b2b35e481844cbd7145e65cf2f5316b": {
     "sessionId": "dc4f664e-bee5-4e33-891a-9b0e17bf461a",
-    "updatedAt": 1774847788535,
+    "updatedAt": 1774878795633,
     "systemSent": true,
     "abortedLastRun": false,
     "authProfileOverride": "minimax-portal:default",
@@ -950,13 +950,13 @@
       "version": 0
     },
     "status": "running",
-    "startedAt": 1774847788522,
+    "startedAt": 1774878795620,
     "modelProvider": "minimax-portal",
     "model": "MiniMax-M2.7",
     "contextTokens": 204800,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1774847419665,
+      "generatedAt": 1774878712088,
       "sessionId": "dc4f664e-bee5-4e33-891a-9b0e17bf461a",
       "sessionKey": "agent:jikesi:feishu:direct:ou_7b2b35e481844cbd7145e65cf2f5316b",
       "provider": "minimax-portal",
@@ -976,9 +976,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 26433,
+        "chars": 26409,
         "projectContextChars": 9497,
-        "nonProjectContextChars": 16936
+        "nonProjectContextChars": 16912
       },
       "injectedWorkspaceFiles": [
         {
@@ -1158,11 +1158,14 @@
         ]
       }
     },
-    "inputTokens": 2248492,
-    "outputTokens": 2070,
-    "cacheRead": 9577,
+    "inputTokens": 75079,
+    "outputTokens": 686,
+    "cacheRead": 9569,
     "cacheWrite": 0,
-    "totalTokens": 144243,
-    "totalTokensFresh": true
+    "totalTokens": 84640,
+    "totalTokensFresh": true,
+    "memoryFlushAt": 1774848395120,
+    "memoryFlushCompactionCount": 0,
+    "channel": "webchat"
   }
 }
