@@ -1,0 +1,1 @@
+{"code":99992402,"msg":"field validation failed","error":{"log_id":"2026032411370951476702D76A21C3DFB5","troubleshooter":"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=2026032411370951476702D76A21C3DFB5&code=99992402&method_id=6936075528891301916","field_violations":[{"field":"type","description":"type is required"}]}}

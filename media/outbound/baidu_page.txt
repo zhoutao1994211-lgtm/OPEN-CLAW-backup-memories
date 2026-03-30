@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <script>window.host={"HOST_PAN":"pan.baidu.com","HOST_D_PCS":"d.pcs.baidu.com","HOST_C_PCS":"c.pcs.baidu.com","HOST_NEST":"yq01nest.pcs.baidu.com","HOST_PCS_DATA":"pcsdata.baidu.com","HOST_PCS":"pcs.baidu.com","HOST_BAIDU_PCS":"baidupcs.com","HOST_THUMBNAIL":"thumbnail.baidupcs.com","PASS_TPL":"netdisk","SOURCE_VALUE":"10"}</script>
+        <title>百度网盘 请输入提取码</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta http-equiv="Cache-Control" content="max-age=30"/>
+        <meta name="renderer" content="origin"/>
+        <meta name="baidu-tc-verification" content="b31ebb7c3759312418b3645de4991aef"/>
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+        <meta name="keywords" content="网盘,百度网盘,百度云,网络U盘,网络硬盘,免费网盘,网盘下载,网盘资源,同步,云存储,外链分享,离线下载"/>
+        <meta name="description" content="百度网盘为您提供文件的网络备份、同步和分享服务。空间大、速度快、安全稳固，支持教育网加速，支持手机端。注册使用百度网盘即可享受免费存储空间"/>
+        <link rel="dns-prefetch" href="//pcs.baidu.com"/>
+        <link rel="dns-prefetch" href="//pcsdata.baidu.com"/>
+        <link rel="dns-prefetch" href="//passport.baidu.com"/>
+        <link rel="dns-prefetch" href="//yun.baidu.com"/>
+        <link rel="dns-prefetch" href="//d.pcs.baidu.com"/>
+        <link rel="dns-prefetch" href="//c.pcs.baidu.com"/>
+        <link rel="dns-prefetch" href="//webpush.pan.baidu.com"/>
+        <link rel="dns-prefetch" href="//hm.baidu.com"/>
+        <link rel="shortcut icon" type="image/x-icon" href="/m-static/base/static/images/favicon.ico"/>
+        <style>
+            html{font-feature-settings:"lnum";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,code,form,textarea,select,optgroup,option,fieldset,legend,p,blockquote,th,td{margin:0;padding:0}body{background:#fff;font-family:PingFangSC-Regular,"Helvetica Neue",Helvetica,Arial,sans-serif,"Microsoft YaHei"}fieldset,img{border:0}ul,li,ol{list-style:none}h1,h2,h3,h4,h5,h6{font-size:100%}legend{color:#000}input,button,textarea,select,optgroup,option{font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit}input,button,select{margin:0;*font-size:100%;line-height:1.2}a{color:#09AAFF;text-decoration:none}a img,img{-ms-interpolation-mode:bicubic}a:hover,a:active,a:focus{color:#0098EA;text-decoration:underline}table{border-collapse:collapse;border-spacing:0}header,aside,section{display:block}input::-ms-clear{display:none}#TANGRAM__PSP_10__qrcode .tips{margin-top:10px;text-align:center;font-size:12px;color:#999}p.Qrcode-status-animation{background:url(https://nd-static.bdstatic.com/m-static/base/static/images/app-intr-bg_99e9d55.png) no-repeat center}.tang-pass-pop-login .tang-pass-qrcode .tips{text-align:center}.nd-tang-pass-v4 .pass-login-pop-content{border-radius:0!important}.tang-pass-pop-login div.tang-title{height:0!important}.tang-pass-pop-login .pass-login-pop-form{padding-top:20px}body,button,input,select,textarea{font-size:12px;line-height:1.5;color:#666}a{color:#09AAFF;text-decoration:none;outline:0}a:hover,a:active,a:focus{color:#0098EA;text-decoration:underline}.global-clearfix:after,.g-clearfix:after{content:'.';display:block;visibility:hidden;height:0;line-height:0;font-size:0;clear:both}.global-clearfix,.g-clearfix{zoom:1}.global-clear,.g-clear{clear:both}.global-hide,.g-hide{display:none}.global-bold,.g-bold{font-weight:700}.global-center,.g-center{text-align:center}.global-float-left,.g-float-left{float:left}.global-float-right,.g-float-right{float:right}.global-ellipsis,.g-ellipsis{word-break:break-all;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.global-disabled,.global-disabled:hover,.global-disabled:active,.g-disabled,.g-disabled:hover,.g-disabled:active{filter:alpha(opacity=50);-ms-filter:"alpha(opacity=50)";opacity:.5;color:#ccc;cursor:default!important}.global-border-radius-3,.g-border-radius-3{-moz-border-radius:3px;-webkit-border-radius:3px;border-radius:3px}.global-box-shadow,.g-box-shadow{-moz-box-shadow:1px 2px 5px rgba(0,0,0,.5);-webkit-box-shadow:1px 2px 5px rgba(0,0,0,.5);box-shadow:1px 2px 5px rgba(0,0,0,.5)}
+        </style>
+        
+    <script>
+        if (window.performance && window.performance.now && typeof window.performance.now === 'function') {
+            window.__perf_white_screen = performance.now();
+        }
+    </script>
+    <!--[if !IE]><!-->
+    <script type="text/javascript" src="https://staticiot.cdn.bcebos.com/union/badjs-sdk-min-2.0.1.js"></script>
+    <!--<![endif]-->
+    <script type="text/javascript" src="https://staticiot.cdn.bcebos.com/union/bpdatajs-sdk-min-1.3.3.js"></script>
+    <script>
+        if (window.BadJs) {
+            var HOST_PAN = ((window.host && window.host.HOST_PAN) || 'pan.baidu.com');
+            window.BadSDK = new BadJs({
+                host: 'https://' + HOST_

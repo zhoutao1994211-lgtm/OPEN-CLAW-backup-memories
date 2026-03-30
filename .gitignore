@@ -4,10 +4,15 @@ logs/
 media/
 canvas/
 
-# OpenClaw 运行时文件（不含记忆）
+# OpenClaw 运行时文件
 jobs.json
 update-check.json
 gateway.cmd
+
+# 会话记录（太大且含敏感上下文）
+**/sessions/
+**/*.jsonl
+**/*.jsonl.*
 
 # OS 临时文件
 .DS_Store

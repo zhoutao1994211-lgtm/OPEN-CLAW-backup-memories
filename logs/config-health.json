@@ -1,0 +1,22 @@
+{
+  "entries": {
+    "C:\\Users\\Administrator\\.openclaw\\openclaw.json": {
+      "lastKnownGood": {
+        "hash": "9afbb912c2067941410387d288123d2f24bc988e074c56cd3981a2eb39fee61a",
+        "bytes": 13506,
+        "mtimeMs": 1774804445184.9187,
+        "ctimeMs": 1774804445188.9192,
+        "dev": "2394154132",
+        "ino": "9570149208619172",
+        "mode": 438,
+        "nlink": 1,
+        "uid": 0,
+        "gid": 0,
+        "hasMeta": true,
+        "gatewayMode": "local",
+        "observedAt": "2026-03-29T17:14:05.818Z"
+      },
+      "lastObservedSuspiciousSignature": null
+    }
+  }
+}

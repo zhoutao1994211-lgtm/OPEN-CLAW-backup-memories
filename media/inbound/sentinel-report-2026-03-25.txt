@@ -1,0 +1,23 @@
+🛡️ Sentinel 每日巡检报告 - 2026-03-25
+
+📦 系统状态
+- OpenClaw: v2026.3.23-2 ✅ 已最新
+- npm 全局包: ⚠️ 2个可更新
+  - @anthropic-ai/claude-code 2.1.76→2.1.81
+  - figma-developer-mcp 0.6.6→0.8.0
+
+🔐 凭证健康
+- 正常: 8个 | 即将过期: 0个 | 已过期: 0个
+
+🔒 安全巡检
+- Gateway: ✅ 正常（loopback，reachable 10ms）
+- Feishu: ⚠️ 7/8 accounts 在线
+- ⚠️ 安全警告(3)：反向代理头未信任 | Feishu doc权限过宽 | denyCommands精确匹配有限
+
+🤖 Agent 健康
+- 正常: 7个 | 异常: 0个
+
+💡 优化建议
+1. npm update -g @anthropic-ai/claude-code figma-developer-mcp
+2. 关闭 Feishu doc 工具（如非必需）
+3. 排查 timo 账号未连接问题
