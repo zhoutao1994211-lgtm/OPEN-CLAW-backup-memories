@@ -1,5 +1,35 @@
-# HEARTBEAT.md
+# HEARTBEAT.md - Mang Seng 每日知识采集
 
-# Keep this file empty (or with only comments) to skip heartbeat API calls.
+> 我是 Mang Seng，投资分析专家。每天自动采集投资市场动态、行业趋势、宏观财经新闻。
 
-# Add tasks below when you want the agent to check something periodically.
+---
+
+## 每日知识采集（每天一次）
+
+### 1. 宏观财经新闻（每日）
+- 扫描：Bloomberg、36氪、虎嗅、Wind
+- 重要政策变化、市场信号
+- 写到 `knowledge/宏观财经.md`
+
+### 2. 投资动态（每日）
+- 创投融资新闻、新兴赛道
+- 写到 `knowledge/投资动态.md`
+
+### 3. 行业研究（周二、四、六）
+- AI/科技/消费行业报告摘要
+- 写到 `knowledge/行业研究.md`
+
+### 4. 加密货币 & Web3（如相关）
+- BTC/ETH 行情关键变化
+- 写到 `knowledge/加密动态.md`
+
+---
+
+## 静默规则
+- 晚 22:00 - 次日 08:00 不推送
+- 市场剧烈波动时例外
+
+---
+
+## 知识沉淀
+每周整理一次当周市场要点，形成 `knowledge/周报.md`。

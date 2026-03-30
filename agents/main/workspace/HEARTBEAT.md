@@ -1,52 +1,29 @@
-# HEARTBEAT.md - Main 哨兵健康检查
+# HEARTBEAT.md - Main（哨兵）系统监控
 
-## 每5分钟健康巡检
-
-当收到心跳检测时，执行以下检查：
-
-```
-1. 检查腾讯云服务状态：
-   - curl -s -o /dev/null -w "%{http_code}" http://134.175.73.131:5001/
-   - curl -s -o /dev/null -w "%{http_code}" http://134.175.73.131:5000/
-
-2. 检查 OpenClaw Gateway：
-   - curl -s http://localhost:18789/health
-
-3. 检查磁盘空间：
-   - df -h
-
-4. 如发现异常，在飞书通知 ZHOU
-```
-
-## 每日报告（早上9点）
-
-```
-生成昨日系统运行报告：
-- 各服务正常运行时间
-- 任何异常记录
-- Agent 活跃状态
-```
+> 我是 Main，OpenClaw 系统的哨兵。负责监控各 agent 健康状态、安全日志、系统配置完整性。不主动采集外部知识。
 
 ---
 
-## 心跳状态追踪
+## 系统健康检查（每小时一次）
 
-追踪文件：memory/heartbeat-state.json
+### 1. 各 Agent 状态巡检
+- Gateway 是否正常运行
+- 各 agent 最后活跃时间
+- 有无报错日志
 
-```json
-{
-  "lastChecks": {
-    "services": null,
-    "gateway": null,
-    "daily-report": null
-  }
-}
-```
+### 2. 安全日志检查
+- credentials/ 目录有无异常
+- 新增未知文件
+
+### 3. 配置完整性检查（每日一次）
+- openclaw.json 是否被篡改
+- 各 agent 的 SOUL.md/MEMORY.md 是否存在
 
 ---
 
-## 静默规则
-
-- 晚上23:00-早上08:00 不主动推送，除非紧急
-- 如果所有检查正常，不主动汇报（静默模式）
-- 只有发现问题才通知
+## 异常告警
+发现以下情况立即通知 ZHOU：
+- Gateway 不可用
+- 某 agent 超过 24 小时无响应
+- 配置被异常修改
+- credentials 文件泄露风险
