@@ -1,0 +1,17 @@
+OPENCLAW ORANGE PAPER · 橙⽪书
+OpenClaw
+橙 皮 书
+从 入门到 精 通 ， 涵 盖 架 构 原 理 、 部 署 方 案 、 渠 道接入 、 Skills 系
+统 、 模 型 配 置 、 安全与成本 的一 站式 参考 手 册 。
+OpenClaw Orange Paper — From Zero to Mastery
+信息来 源 ：OpenClaw 官 方文 档  ·  G itHub 仓 库  ·  社区 调 研
+文 档 版本 ：v1.4.0
+适 用版本 ：v2026.3.13
+发 布 时间 ：2026-03-24 (build #1)
+涵 盖 内 容 ：架 构 原 理  ·  部 署 指 南  ·  渠 道接入  ·  Skills 系 统  ·  模 型 配 置  ·  安全与成本  ·  生 态 全 景
+花 叔
+B站 ： AI 进化论 - 花 生 ·  YouTube ： AI 进化论 - 花 生 ·  公 众 号 ： 花 叔
+知 识 星 球 ： AI 编程 · 从 入门到 精 通
+本文 档 在  Claude Code 辅 助 下 整 理 编 写 ， 内 容 的 准确 性与时 效 性 仅 供参考 。
+如 有 勘 误 或建议 ， 欢 迎 关注公 众 号 「 花 叔 」 反 馈 交流 。
+配 套 视 频教程 ：B 站 「 OpenClaw 从 0 到 1 」 ·  后 续 更 新：飞 书 文 档

@@ -1,0 +1,894 @@
+## Page 1
+OPENCLAW ORANGE PAPER · 橙⽪书
+OpenClaw
+橙 皮 书
+从 入门到 精 通 ， 涵 盖 架 构 原 理 、 部 署 方 案 、 渠 道接入 、 Skills 系
+统 、 模 型 配 置 、 安全与成本 的一 站式 参考 手 册 。
+OpenClaw Orange Paper — From Zero to Mastery
+信息来 源 ：OpenClaw 官 方文 档  ·  G itHub 仓 库  ·  社区 调 研
+文 档 版本 ：v1.4.0
+适 用版本 ：v2026.3.13
+发 布 时间 ：2026-03-24 (build #1)
+涵 盖 内 容 ：架 构 原 理  ·  部 署 指 南  ·  渠 道接入  ·  Skills 系 统  ·  模 型 配 置  ·  安全与成本  ·  生 态 全 景
+花 叔
+B站 ： AI 进化论 - 花 生 ·  YouTube ： AI 进化论 - 花 生 ·  公 众 号 ： 花 叔
+知 识 星 球 ： AI 编程 · 从 入门到 精 通
+本文 档 在  Claude Code 辅 助 下 整 理 编 写 ， 内 容 的 准确 性与时 效 性 仅 供参考 。
+如 有 勘 误 或建议 ， 欢 迎 关注公 众 号 「 花 叔 」 反 馈 交流 。
+配 套 视 频教程 ：B 站 「 OpenClaw 从 0 到 1 」 ·  后 续 更 新：飞 书 文 档
+
+## Page 2
+目 录
+Table of Contents
+Part 1: 认 识  OpenClaw  ·   M eet OpenClaw
+01 OpenClaw 是 什 么 What is OpenClaw
+02 发 展简 史 History
+03 创 始 人 故 事 The Creator
+04 为 什 么 这 么 火 Why So Popular
+Part 2: 技 术 架 构   ·   Architecture
+05 整 体 架 构 Architecture Overview
+06 记 忆 系 统 Memory System
+07 Agent 工作区 Agent Workspace
+08 Session 与用户 识 别 Sessions & Authentication
+09 设计 哲 学 Design Philosophy
+Part 3: 部 署 方 案   ·   Deploym ent
+10 部 署 方式 总 览 Deployment Overview
+11 本地安 装 Local Installation
+12 Docker 部 署 Docker Deployment
+13 国内 云 厂 商 一 键 部 署 Cloud Deployment in China
+14 首次 配 置 Initial Configuration
+Part 4: 渠 道接入   ·   Channel Integration
+15 渠 道 概 览 Channel Overview
+
+## Page 3
+16 国 际 平 台 接入 International Platforms
+17 国内平 台 接入 Chinese Platforms
+18 远 程 访 问 Remote Access
+Part 5: Skills 系 统   ·   Skills System
+19 Skills 工作 原 理 How Skills Work
+20 ClawHub 与技能生 态 ClawHub & Skill Ecosystem
+21 热门  Skills 推 荐 Top Skills
+22 自 建  Skill 指 南 Create Your Own Skill
+23 Skills 安全 Skill Security
+Part 6: 模 型 配 置   ·   M odel Configuration
+24 模 型 提 供 商总 览 Provider Overview
+25 国 际模 型 配 置 International Models
+26 国产 模 型 配 置 Chinese Models
+27 本地 模 型 与推 荐 方 案 Local Models & Recommendations
+Part 7: 安全与成本   ·   Security & Cost
+28 安全 模 型 Security Model
+29 已 知安全 事件 Security Incidents
+30 成本 控 制 Cost Control
+Part 8: 生 态 与社区   ·   Ecosystem  & Com m unity
+31 养 虾 文化 Lobster Culture
+32 平 替 产品 Alternatives
+
+## Page 4
+33 vs Claude Code Comparison with Claude Code
+34 国内生 态 China Ecosystem
+35 国产  Claw 产品 选 购指 南 Claw Products in China
+附 录   ·   Appendix
+A 常见 问题  FAQ Frequently Asked Questions
+B 命 令 速 查 表 Command Cheat Sheet
+C 资 源 链 接 Resources & Links
+
+## Page 5
+01 OpenClaw 是 什 么
+What is OpenClaw
+一 个开 源 、 自 托 管 的 AI Agent 系 统 ， 让 AI 从 「 聊 天工 具 」 变 成 「 能自主 执 行 任 务 的 数 字员 工 」 。
+如果你用过 ChatG PT ， 你会知道 它 本 质 上是 一 个问 答 系 统 ： 你问 ， 它答 。 OpenClaw 不 一 样 。 它 是 一 个 AI Agent
+平 台 ， 能 连 接 20+ 消 息 渠 道（ W hatsApp 、 Telegram 、 飞 书 、 钉钉 、 Discord 等） ， 主动 执 行 任 务 、 管 理你 的日
+程 、 处 理 邮件 、 操 作 浏 览器 、 调 用 各 种 工 具 。
+换 句 话说 ， ChatG PT 是 「 顾 问 」 ， OpenClaw 是 「 员 工 」 。
+与 ChatGPT 的 核 心区 别
+维 度 ChatGPT OpenClaw
+交 互模 式 你问 它答 自主 执 行 任 务
+运 行 环 境 网 页 /App 自 托 管 服务 器 ， 接入 20+ 消 息平 台
+可 扩 展 性 G PTs 商 店 ClawHub 技能市 场 （ 13,729 个 Skills ）
+数 据 控 制 数 据 在 OpenAI 完 全本地 ， 你 拥 有 所 有 数 据
+模 型选 择 仅 G PT 系 列 Claude / G PT / DeepSeek / G em ini / Ollam a 本地 模 型
+开 源 否 M IT License ， 完 全开 源
+
+## Page 6
+核 心数 据 快 照  截⾄  2026 年 3 ⽉ 24 ⽇
+指 标 数 据
+G itHub Stars 330,000+ （ G itHub 历 史增 速 第 一， 已 先 后 超 越 React 与 Linux ）
+Forks 64,300+
+贡 献 者 1,075+
+ClawHub Skills 13,700+
+内 置 Skills 55 个
+支持消 息 渠 道 20+ （ W hatsApp / Telegram  / Discord / Slack / 飞 书  / 钉钉  / 浏 览器 等）
+最 新 版本 v2026.3.13 （ 2026-03-14 发 布 ）
+一 句 话理 解 OpenClaw ：它 是 一 个开 源 的 「 个人 AI 操 作系 统 」 ， 你可以在自 己 的 服务 器 上 运 行 它 ， 通过 任何即 时
+通 讯 工 具 跟 它 交 互 ， 让 它 帮 你 处 理生活和工作 中的 各 种任 务 。 吉 祥 物是 一 只龙 虾 ，中 文社区 称 使 用 OpenClaw
+为 「 养 虾」 。
+02 发 展简 史
+History
+从 一 个人 的 周 末 项 目 ， 到不到 5 个 月 成为 GitHub 全 球 第 一。
+
+## Page 7
+时间 事件
+2025 年 11
+月
+ClawdBot 诞 生。 奥 地 利 开发者 Peter Steinberger 作为 周 末 项 目 发 布 。 名 字 致 敬 Anthropic 的 Claude
+（ Claw= 爪 子） ， 选 了 龙 虾 作为 吉 祥 物 。
+2026 年 1
+月中 旬
+爆 发式 增 长。 72 小时内 获 得 6 万 Stars ， 某 天 单 日 增 长 9,000 Stars 。
+2026 年 1
+月 27 日
+Anthropic 商标 警 告。 因 名 称 与 Claude 过于相 似 ， 被 迫 改 名为 M oltbot （ M olt= 龙 虾 蜕 壳 ） 。
+2026 年 1
+月 30 日
+再 次 改 名 OpenClaw。 强调 开 源 属 性 ， 保 留龙 虾 主题 。
+2026 年 2
+月 初
+安全 危 机。 CVE-2026-25253 RCE 漏 洞 被 发现（ CVSS 8.8/10 ） ， 13.5 万 暴 露 实 例 中 5 万 + 可 被直 接 攻 击 。 同
+期 ClawHavoc 供 应 链 攻 击 爆 发 ， ClawHub 约 12% 的 Skills 被 确 认 为 恶 意 。
+2026 年 2
+月 初
+谷 歌 封 号 风 波。 谷 歌 大 规 模 封 禁 OpenClaw 用户 账 号 ， 引 发社区 震 动 。
+2026 年 2
+月 14 日
+创 始 人加入 OpenAI。 Peter Steinberger 宣 布 加入 OpenAI ， 项 目 移 交 开 源 基 金会 运 营 。 OpenAI 赞 助 但项
+目保持 独 立 。
+2026 年 3
+月 3 日
+登 顶 GitHub。 v2026.3.2 发 布 ， Stars 超 过 250K ， 正式 超 越 React 成为 G itHub 全 球 第 一 软 件 项 目 。
+2026 年 3
+月 7-8 日
+v2026.3.7 「 史 诗 级 更 新 」。 89 次提 交 ， Context Engine 插 件 化 、 G PT-5.4 原 生 支持 、 分 布 式 频 道 绑 定 。
+Stars 达 278,932 。 深 圳 龙 岗 AI 局 发 布 OpenClaw 支持 政 策 征 求 意 见 稿 。
+2026 年 3
+月 9 日
+v2026.3.8 安全加 固 版。新 增 ACP 身 份 验 证 、 本地备 份 工 具 ， 12+ 安全 补 丁 。 同 日 工信部和 CNCERT 发 布
+OpenClaw 安全 风 险 预 警 。 Stars 突破 280,000 。
+2026 年 3
+月 12-13
+日
+v2026.3.11+v2026.3.12 连 续 发 布。 3.11 修 复 W ebSocket 跨 站 劫 持 漏 洞 ， 改 善 本地 Ollam a 集 成体 验 。
+3.12 推出 Dashboard v2 全 新 控 制 台 、/fast快 速模 式 、 本地 模 型 插 件 化 架 构
+（ Ollam a/vLLM /SG Lang ） ， 设 备 配 对 改 用 Ephem eral Token 。
+2026 年 3
+月 14 日
+v2026.3.13 浏 览器 自动化 升 级。 支持 Chrom e DevTools 远 程 附 着 已 登录 浏 览器 会话 ， 发 布 Browser
+Relay Chrom e 扩 展 ， Stars 持 续增 长 超 越 Linux 成为 G itHub 历 史 第 一。
+2026 年 3
+月 16 日
+智 谱 发 布 GLM -5-Turbo。 历 史 上 第 一 个 从 训练 阶 段 就 专为 OpenClaw 场 景优 化 的 基 座 模 型 ， 主 打 工 具 调
+用 、 长 链 执 行 、 持 久 任 务 ， 128K 输 出 /200K 上下文 ， 支持 M CP 协 议 ， 目 前实 验 性 闭 源 发 布 。
+
+## Page 8
+核 心 建议
+OpenClaw 先 后 超 越 React 和 Linux ， 成为 G itHub 历 史 上 增 速 最 快 的 开 源 项 目 。 React 用了 超 过 10 年 才 达 到 23 万
+Stars ， Linux 用了更长时间 ， 而 OpenClaw 不到 5 个 月 就完 成了这 一 切 。
+03 创 始 人 故 事
+The Creator
+Peter Steinberger ： 从 周 末 项 目 到全 球 最 火 开 源 项 目 ， 再 到加入 OpenAI 。
+从 一 个人到 一 个社区
+Peter Steinberger 是 一 位 奥 地 利 开发者 ， 在 iOS 和 m acOS 开发 圈 有 很 高 的 知名度 。 2025 年 11 月的一 个 周 末 ， 他
+写 了 一 个能 连 接 即 时通 讯 平 台 的 AI 助 手小工 具 ， 取 名 ClawdBot 。
+他 大 概 没 有 想 到 ， 这个 周 末 项 目 会在 两 个 月 后成为 G itHub 上 增 长最 快 的 开 源 项 目 。 到 2026 年 3 月， 他 个人在这
+个 项 目 上提 交 了 11,684 次 com m it ， 贡 献 者 超 过 1,075 人 。
+加入 OpenAI
+2026 年 2 月 14 日， Peter 宣 布 加入 OpenAI 。 Sam  Altm an 亲 自发推 欢 迎 ， 称 他 为 「 genius 」 。
+这个 决 定 引 发了社区 的 广 泛 讨 论 。 但 Peter 做 了 几 件事 来 消 除 担 忧 ：
+OpenClaw 转 为开 源 基 金会 运 营 ， 保持 项 目 独 立
+OpenAI 作为 赞 助商 之 一 （与 Vercel 、 Blacksm ith 、 Convex 并 列 ） ， 但 不 控 制 项 目 方 向
+OpenAI 承 诺 让 他 继 续 投 入 OpenClaw 的 开发
+Peter 的 原 话 ：「 I'm  a builder at heart... W hat I want is to change the world, not build a large com pany. 」
+（我 骨 子 里 是个 建 造 者 。 我 想 改变世界 ， 而 不是 建 一 家大公司 。 ）
+关于名 字 的 故 事
+ClawdBot 这个名 字 来自对 Anthropic Claude 的 致 敬 （ Claw= 爪 子） ， 所以 选 了 龙 虾 作为 吉 祥 物 。 Anthropic 的 商
+标 警 告 迫 使他 改 名为 M oltbot （ M olt= 龙 虾 蜕 壳 ） ， 三天后 又改 为 OpenClaw ， 强调 开 源 属 性 。 虽 然 经 历 了 两 次 改
+名 ， 龙 虾 的 形 象 始 终 保 留 ， 也 成了 整 个社区 的 文化 符 号 。
+
+## Page 9
+04 为 什 么 这 么 火
+Why So Popular
+不到 5 个 月 从 0 到 33 万 Stars ， OpenClaw 的 爆 火 不 只 是技 术 层 面 的 事 。
+增 长数 据
+时间 节 点 Stars 备注
+2025 年 11 月 0 项 目创建
+2026 年 1 月中 旬 60,000+ 72 小时 爆 发 增 长
+2026 年 2 月中 旬 145,000+ Peter 加入 OpenAI
+2026 年 3 月 1 日 241,000+ 逼 近 React
+2026 年 3 月 3 日 250,000+ 超 越 React ， G itHub 第 一
+2026 年 3 月 8 日 278,932 v2026.3.7 发 布
+2026 年 3 月 9 日 280,000+ v2026.3.8 发 布 ， 超 越 React
+2026 年 3 月 24 日 330,000+ 3周 增 长 80K ， 超 越 Linux 成为 G itHub 历 史 第 一
+2026 年 3 月 14 日 超 越  Linux v2026.3.13 发 布 ， 写 本 书 时 的 最 新 数 据
+某 天 单 日 增 长 9,000 Stars 。 这个数 字 意 味 着 平 均 每 10 秒 就 有一 个开发者 点 下 Star 。 超 越 React 之后 ， OpenClaw
+继 续增 长 ， 再 次 超 越 Linux ， 成为 G itHub 有 史 以来 增 速 最 快 的 开 源 项 目 。
+「 养 虾」 文化现 象
+因 为 吉 祥 物是 龙 虾 ，中 文社区 将运 行 OpenClaw 称 为 「 养 虾」 ， 用户自 称 「 养 虾 人 」 。 「 你 养 龙 虾 了 吗 ？ 」 成了 AI
+圈 的 问 候 语 。 这 种 有 趣 的 文化 标 签 降 低 了 传 播 门 槛 ， 让 一 个技 术 项 目 有 了社 交 货 币 的 属 性 。
+2026 年 3 月 6 日， 深 圳 腾 讯 云 总 部 近 千 人 排 队 体 验 OpenClaw 安 装 。 3 月 8 日， 深 圳 龙 岗 区 AI （机 器 人） 局 发 布 了
+OpenClaw 使 用 支持 措 施 的 征 求 意 见 稿 。一 个开 源 项 目 能 引 发地方 政 府 的 政 策 关注 ， 这在国内 并 不多 见 。
+M oltbook ： AI Agent 的 社 交 网 络
+OpenClaw 生 态 中 衍 生出了 一 个 叫 M oltbook 的 社 交 平 台 ， 专 供 AI Agent 使 用 。 截 至 2026 年 2 月 底 的 数 据 ：
+
+## Page 10
+指 标 数 据
+注 册 AI Agent 32,912
+子社区 2,364
+帖 子 3,130
+评 论 22,046
+数 千 个 OpenClaw 实 例 在上面发 帖 、 评 论 、 讨 论 哲 学问题 。 这可能是 AI Agent 从 「 工 具 」 走向 「 社会化 存 在 」 的
+第 一 个大 规 模 实 验 场 。
+热门 玩 法
+赚 钱 型
+在 Polym arket 上用 AI 进行 预测 市 场交 易 ， 已 有 OpenClaw 月 入数 万 美 元 的 案 例
+ClawW ork 项 目 ： 「 OpenClaw 作为你 的 AI Coworker ， 11 小时 赚 $15K 」
+生活 助 手 型
+接 管邮件 、日 历 、 消 息 管 理
+浏 览 网 页 、 填 表 、 数 据 抽 取
+文 件读 写 、 Shell 命 令 执 行
+社 交 养 成 型
+在 M oltbook 上 给 Agent 设 定名 字 和性 格 ， 观 察 其 「 社 交 行为 」
+Agent 之间 的 交 互形 成了 一 种 「 赛 博 养 成 」 文化
+企 业部 署 型
+国内用户大 量 接入 飞 书 、 钉钉 、 企 业微信 、 QQ
+已 有 专门 的 openclaw-china 插 件 套 件 ， 支持 三 步 Docker 部 署
+注意
+OpenClaw 的 火 爆 背 后 也 有 阴 影 ： ClawHub 13,729 个 Skills 中 超 过 50% 被 判 定为 垃圾 / 重复 / 低 质量 ， 396 个 被标
+记 为 恶 意 。一 觉 醒 来收到 $1,100 API 账 单 的 恐 怖 故 事 在社区 频 繁 出现 。 CVE-2026-25253 RCE 漏 洞 曾 让 13.5 万 个
+暴 露 实 例 面 临 风 险 。 「 养 虾」 虽 然 火 ， 但 安全和成本 控 制是你 必 须 认真 对 待 的 事 。
+
+## Page 11
+05 整 体 架 构
+Architecture Overview
+OpenClaw 采 用  Gateway-Node-Channel 三 层架 构 ， 以  W ebSocket 为通信 总 线 ， 将 控 制平面 、 设 备 执
+行与 消 息 渠 道 解 耦 。
+三 层架 构  Gateway · Node · Channel
+Channel
+20+ 消 息 渠 道 →
+G ateway
+中 央 控 制平面 →
+Node
+设 备 端 执 行
+层 级 职 责 关 键细 节
+Gateway 中 央 控 制平面 ， 维护  W ebSocket 服务 、 管
+理  Session 、 调 度  Agent
+默 认 绑 定  ws://127.0.0.1:18789， 每 台 主机 一 个实
+例
+Node 设 备 端 执 行 节 点， 负 责 本地 操 作 cam era （ 摄 像 头 ） 、 screen recording （录 屏 ） 、
+system .run （系 统 命 令）等
+Channel 消 息 渠 道接入 层 ， 连 接  20+ 即 时通 讯 平 台 W hatsApp 、 Telegram 、 Discord 、 Slack 、 飞 书 、 钉钉
+等
+Loopback-First 设计  Security by Default
+G ateway 默 认 只 绑 定  localhost（ 127.0.0.1 ） ， 所 有 流量 在本地回 环 。 这意 味 着 ：
+不开 放任何 外 网 端 口 ， 天 然 安全
+同 一 台 机 器 上 的  Node 直 接通过  W ebSocket 连 接  G ateway
+需 要 远 程 访 问时 ， 通过  Tailscale Serve/Funnel 暴 露 ， 不 直 接 暴 露 端 口
+核 心 建议
+每 台 主机 只 运 行 一 个  G ateway 实 例 。 这是 因 为  W hatsApp W eb 等 渠 道 需 要 独 占 会话 ， 多实 例 会 导 致 登录 冲
+突 。
+通信 流程
+一 条消 息 从 用户发出到  Agent 回 复 ， 完 整 路 径 如下 ：
+
+## Page 12
+用户发 消 息 → Channel 接收 → G ateway 路由 → Agent 处 理 →
+Node 执 行 → 回 复 用户
+G ateway 作为  24/7 运 行 的  daem on ， 持 续 监 听 所 有 已 连 接 的  Channel 。 它 不 像  CLI Agent 那 样 会话 结 束 就 丢 失
+上下文 ， 而 是长 驻 运 行 ， 积 累 记 忆 。
+
+## Page 13
+06 记 忆 系 统
+Memory System
+记 忆 是  OpenClaw 区 别 于 普 通  Chatbot 的 核 心能力 。 四 层 记 忆 从 不可 变 的 身 份 内 核 到实时对话 ， 构 建
+完 整 的 上下文 连 续 性 。
+四 层 记 忆 架 构
+SOU L
+不可 变 内 核 →
+TOOLS
+动 态 工 具 →
+U SER
+语 义 长 期记 忆 →
+Session
+实时情 景
+层 级 存 储 位 置 生 命 周 期 说明
+SOU L SOUL.md 永久 不可 变 Agent 的 人 格 、 价 值观 、 核 心 身 份 定 义 ， 创建 后不 应被 修改
+TOOLS Skills + Extensions 按 需 加 载 当前可用 的 工 具 和技能 列 表 ， 随 安 装 和加 载 动 态 变 化
+U SER MEMORY.md + 向 量 数 据库持 久 化 关于用户 的 偏 好 、 决策 、 历 史 事 实 ， 支持 语 义 搜索
+Session 内 存  + sessions.json 会话 级 当前对话 的 实时上下文 ， Token 耗 尽 时 被 压 缩
+Daily Logs ⽇志系统
+每 天 的 交 互 记 录以  append-only 方式 写 入  memory/YYYY-MM-DD.md 文 件 。 Session 开 始 时 ， Agent 会自动 读取
+今 天和 昨 天 的日 志 ， 为对话提 供连 续 性上下文 。
+# memory/2026-03-08.md
+/# 10:23 - ⽤户询问天⽓
+查询了北京天⽓，回复晴转多云， 15-22°C
+/# 14:05 - 代码审查任务
+帮⽤户审查了  api/routes.ts ，发现 3 个潜在问题 //.
+Long-term  M em ory 持久化存储
+MEMORY.md 是可 选 的 持 久 化文 件 ， 存 储 决策 记 录 、 用户 偏 好和长 期事 实 。 关 键 规 则 ：
+只 在  m ain/private session 中 加 载 （ 群 组 隔 离  session 不会看到）
+
+## Page 14
+Agent 可以主动 写 入 ， 但 通 常 在  Pre-Com paction 时 触 发
+格 式是 纯  M arkdown ， 人类可 直 接 编 辑
+自动 记 忆 保 存  Pre-Compaction
+当  Session 接 近  token 限 制时（ 默 认 阈 值约  4000 tokens ） ， OpenClaw 触 发 一 个  silent agentic turn ：
+1检 测 阈 值
+Session token 用 量 接 近 上 限 ， 触 发  Pre-Com paction 流程
+2 静 默 保 存
+Agent 在后 台 执 行 一 个 隐 藏  turn ， 将重 要 记 忆 写 入  MEMORY.md 和  Daily Log
+3压 缩 上下文
+旧 消 息 被 压 缩 或 截 断 ， 释 放  token 空 间 。 用户看不到这个过 程 （ 返 回  NO_REPLY）
+为 什 么 这 很 重 要 ？ 这个机制 保证 了 即使 对话 极 长 ， 关 键 信息 也 不会 随 着 上下文 窗 口 的 滑 动 而 丢 失 。 Claude
+Code 等工 具 的 会话 结 束 后上下文 就消 失 了 ， 而  OpenClaw 通过文 件 系 统 实现了 真 正 的 持 久 记 忆 。
+向 量记 忆 搜索  Semantic Search
+OpenClaw 默 认 启 用 向 量记 忆 搜索 ， 结 合 两种 检 索 策 略 ：
+策 略 原 理 擅 长
+Em bedding 向
+量
+将记 忆 文本 转 为 向 量 ， 计 算 语 义 相 似
+度
+模 糊 搜索 、 语 义 关联（ 「 之前 讨 论过 的 那 个部 署 问题 」 ）
+BM 25 关 键 词 传统 关 键 词 匹 配 ， TF-IDF 加权 精 确 匹 配 （ 具 体 的 文 件 名 、 命 令 、 人名）
+底 层 使 用  SQLite-vec 进行 向 量 存 储 和加 速 检 索 。 系 统 会 监 听 记 忆 文 件 的 变 化 ， 以  debounced 方式自动 重建索
+引 。
+搜索 工 具
+memory_search： 语 义 搜索 ， 返 回 约  400 token 的  chunks ， 适 合回 忆 模 糊 的 上下文
+memory_get： 读取 特定 记 忆 文 件 的 全部内 容 ， 适 合 精 确 查 找
+
+## Page 15
+07 Agent 工作区
+Agent Workspace
+每 个  Agent 在文 件 系 统 中有一 个 独 立 的 工作区 目 录 ， 所 有 配 置 、 记 忆 、 技能 都 以 纯 文本文 件 的 形 式 存
+在 。
+目 录 结 构
+workspace/
+├──  AGENTS.md           # Agent 定义（身份、⾏为规则）
+├──  SOUL.md             # 灵魂 / ⼈格指令（不可变内核）
+├──  USER.md             # ⽤户信息与偏好
+├──  MEMORY.md           # ⻓期记忆存储
+├──  HEARTBEAT.md        # ⼼跳配置（定时任务）
+├──  memory/              # ⽇志⽬录
+│     └──  YYYY-MM-DD.md    # 每⽇  append-only ⽇志
+├──  skills/              # 本地技能⽬录
+└──  sessions.json       # 会话存储
+
+## Page 16
+核 心文 件 说明
+文 件 用 途 加 载 时机
+AGENTS.md Agent 的 身 份 定 义 、 行为 边 界 、 回 复风格 。 相当于  system  prom pt 的 文
+件 化版本
+每 次  Session 启 动
+时
+SOUL.md 不可 变 的 人 格 内 核 。 定 义  Agent 「 是 谁 」 ， 不 应被 后 续 对话 修改 每 次  Session 启 动
+时
+USER.md 关于用户 的 结 构 化信息 ： 称 呼 、 偏 好 、 关系 M ain session 启 动
+时
+MEMORY.md 长 期记 忆 ， Agent 在对话 中 主动 写 入 的 持 久 化 事 实和 决策 仅  m ain session
+HEARTBEAT.md 定 义 定时 任 务和主动行为（如 每 30 分 钟检 查 一 次 任 务 状 态 ） G ateway 启 动时
+memory/ Daily Logs 目 录 ， 按 日 期 自动 创建 ， append-only 读取 今 日 + 昨 日日 志
+skills/ 工作区 级 技能 ， 优先 级 最高（高于全 局 和内 置 技能） Session 启 动时 扫
+描
+sessions.json 会话 元 数 据存 储 ， 记 录 各  session 的 状 态 和 历 史 按 需 读取
+核 心 建议
+所 有 配 置 文 件都 是 纯  M arkdown 或  J SON 。 你可以 直 接用文本 编 辑 器修改 它 们 ， 不 需 要 任何 专用工 具 。 这是
+OpenClaw 哲 学 的 体现 ：一 切 皆 文本 。
+
+## Page 17
+08 Session 与用户 识 别
+Sessions & Authentication
+OpenClaw 通过  DM  配 对 、 白 名 单 和 群 组 规 则 三 层 机制 识 别 用户 身 份 ， 并 在  Session 层 面 隔 离 不同来
+源 的 上下文 。
+DM  Pairing Policy 默认认证策略
+当 一 个 未 知发 送 者通过 任 意 渠 道 向 你 的  Agent 发 送 私 聊 消 息时 ：
+1生成 配 对 码
+Agent 回 复 一 个 一 次性 配 对 码 （ 6 位数 字 ）
+2等 待 验 证
+消 息不会 被 处 理 ， Agent 进入等 待状 态 。 所 有 后 续 消 息 也 会 被 挂 起
+3主人 批 准
+你在 已 配 对 的 渠 道 中 输 入 配 对 码 批 准该 用户 ， 或 者 直 接 拒 绝
+注意
+DM  Pairing 是 防止 陌 生人 滥 用 的 关 键 机制 。 关 闭它 意 味 着 任何 知道你  W hatsApp/Telegram  号 码 的 人 都 可以无
+限 制地 使 用你 的  Agent （和你 的  API 额 度） 。
+白 名 单 机制  allowFrom
+在  Agent 配 置 中，allowFrom 字 段 可以 预 先 授 权特定用户 ， 跳 过 配 对 流程 ：
+# AGENTS.md 中的配置示例
+allowFrom:
+  - telegram:123456789
+  - whatsapp:+8613800138000
+  - discord:user#1234
+白 名 单 中的 用户发 消 息时 直 接进入对话 ， 无 需配 对 。
+群 组 规 则  requireMention
+在 群 聊 场 景 下 ， Agent 默 认使 用  requireMention 策 略 ：
+
+## Page 18
+只 响 应  @ Agent 名 称  的 消 息 ， 忽 略 其 他 群 聊 内 容
+可以 切 换 为  always 模 式（ 响 应 所 有 消 息） ， 但 会 消 耗 大 量  token
+对 应 聊 天 命 令 ：/activation mention|always
+Session 隔 离  Context Isolation
+场 景 Session 行为 M EM ORY.m d
+私 聊 （ DM ） 所 有 已 配 对用户 的 私 聊 折 叠 到 共享 的  main session 加 载
+群 组 每 个 群 组 默 认使 用 独 立 的 隔 离  session 不加 载
+跨 渠 道 同 一 用户在  Telegram  和  W hatsApp 的 私 聊 共享  m ain session 加 载
+设计 意图 ：私 聊 是 「 你和  Agent 的 私 密 空 间 」 ， 所 有 记 忆 和 偏 好 都 在这 里 积 累 。 群 组 是公 共场 合 ， Agent 不会 泄
+露 你在 私 聊 中 说过 的 内 容 。
+
+## Page 19
+09 设计 哲 学
+Design Philosophy
+OpenClaw 的 技 术选 择 背 后 有一 套 清 晰 的 设计 哲 学 。 理 解 这 些 理 念 ， 才 能理 解 它 为 什 么 「 不 做 」 某 些
+事 情 。
+U nix 哲 学  Small Tools, Composable, Text Streams
+OpenClaw 的 核 心理 念 直 接 继 承 自  U nix ： 小工 具 、 可 组 合 、 文本 流 。 创 始 人  Peter Steinberger 的 观 点 很 明
+确 ：
+「 CLI 才 是 智 能体 连 接 世界 的 终极 接 口 。 」 不 需 要为 每 个服务 写 一 个 集 成 ， Agent 只 要能 运 行 命 令行 ， 就 能 操 作
+一 切 。
+极 简设计  Minimalism
+OpenClaw 的  system  prom pt 可能是所 有  AI Agent 框 架 中 最 短 的。 核 心工 具 只 有  4 个 ：
+工 具 用 途
+Read 读取 文 件
+Write 写 入文 件
+Edit 编 辑 文 件
+Bash 执 行 命 令
+这不是 功 能 缺 失 ， 而 是 刻 意为之 。 4 个工 具 足 以 覆 盖 几 乎 所 有 操 作系 统级别 的 任 务 。 更 少 的 工 具 意 味 着 更 短 的
+system  prom pt 、 更 少 的  token 消 耗 、 更 快 的 响 应 。
+为 什 么 不内 置  M CP The Anti-MCP Stance
+M CP （ M odel Context Protocol ）是  Anthropic 提出 的 工 具 协 议标 准 。 几 乎 所 有  AI Agent 框 架 都 在 集 成  M CP ，
+但  OpenClaw 故 意不 支持 。 Peter 的 原 话 ：
+「 我 的 前提是  M CP 是 垃圾 ， 不能  scale 。 你知道 什 么 能  scale ？ CLI 。 U nix 。 」
+
+## Page 20
+OpenClaw 的 替 代 方 案 ：
+Agent 通过  Bash 工 具直 接 调 用  CLI 程 序 ， 不 需 要 中 间 协 议 层
+对于 确 实 需 要  M CP 的 场 景 ， 通过内 置 的  mcporter 技能 桥 接
+强 制  Agent 自 己 扩 展 能力 ， 而 非 消费 预 构 建 的  M CP 工 具集
+自我 扩 展 能力  Self-Extending Agent
+OpenClaw Agent 可以在 运 行时 写 、 重载 、 测 试 自 己 的 扩 展 。 这是 它 看 起 来 比 其 他  Agent 「 更 聪 明 」 的 关 键 原
+因 之 一：
+遇 到不会 的 操 作  →  写 一 个  skill 来 完 成
+发现  skill 有  bug →  修改 并重载
+在 循 环 中 持 续 改 进自 己 的 工 具 链
+核 心 建议
+不 依 赖 外部 预 构 建 工 具 是 有 代价 的： Agent 需 要更 强 的 模 型 能力来 「 从 零 写 工 具 」 。 这 也 是  OpenClaw 推 荐使
+用  Claude Opus 等高能力 模 型 的 原 因 。
+Session 树 形 结 构  Branching & Side-Quests
+OpenClaw 的  Session 不是线性 的 聊 天 记 录 ， 而 是 树 形 结 构 ：
+Agent 在 执 行主 任 务时 ， 可以分 支 出 一 个  side-quest （ 比 如 修 复 一 个工 具 ）
+Side-quest 不 消 耗 主  Session 的 上下文 窗 口
+完 成后可以回 滚 到主分 支 ， 只带 回 一 句 总结
+这 让  Agent 可以 做 深 度 探 索而 不 「污 染 」 主对话
+
+## Page 21
+代码规 模 与性能  Scale & Performance
+指 标 数 值
+代码规 模 约  43 万 行  TypeScript
+内 存 占 用 约  1G B （ 运 行时）
+启 动时间 3-5 秒
+扩 展 数 量 40+ 个 官 方 扩 展
+内 置 技能 55 个
+社区技能 13,729 个（ ClawHub 注 册 ）
+43 万 行 代码 、 1G B 内 存 ， 这 并 不 「 轻 量 」 。 但 对于 一 个  24/7 运 行 的 个人  AI 助 手来说 ， 在现 代 硬 件 上 完 全可接
+受 。 3-5 秒 的 启 动时间 保证 了  G ateway 重 启 或 更 新 后能 快 速 恢 复 服务 。
+10 部 署 方式 总 览
+Deployment Overview
+OpenClaw 支持从 本地到 云端 的 多 种 部 署 方式 。 选 择 哪 种取 决 于你 的 技 术水 平 、 预算 和 使 用 场 景 。
+
+## Page 22
+平 台 一 键
+部 署 最 低配 置 新 用户 价格 内 置 模 型 难 度 适 合人 群
+本地
+npm
+— Node.js 22+ 免费 否 低 开发者 、
+m acOS/Linux 用户
+Docker — Docker
+Engine
+免费 否 中 熟 悉 容 器 的 开发者
+阿 里 云 是 2C2G  40G B 9.9 元 / 月 是（ qwen3.5-
+plus ）
+极 低 （ 3
+步 ）
+国内首 选 ，新 手友好
+腾 讯 云 是 2C2G ~17 元 / 月 否 （ 需购 Coding
+Plan ）
+极 低 （ 3
+步 ）
+企 微 /QQ 生 态 用户
+百 度 云 是 2C4G 0.01 元 首
+月
+是（ 千 帆 模 型 ） 极 低 （ 4
+步 ）
+体 验 尝 鲜 ， 文心生 态
+华 为 云 是 Flexus L 实
+例
+~85 元 / 月
+起
+否 （ 需 接 M aaS ） 中 等（ 5 步
++）
+企 业用户 ， 合 规 需 求
+火山引 擎 是 2C4G 9.9 元 / 月 是（方 舟 模 型 ） 低 （ 3-4
+步 ）
+飞 书 用户首 选
+扣 子 编程 是 无 需 服务 器 ¥49/ 月 起 是（ Seed 2.0 等） 极 低 （ 2
+步 ）
+零 门 槛 ， 不 想管 服务 器
+Railway 是 自动分 配 $5/ 月 免费
+额 度
+否 极 低 （ 1
+键 ）
+海 外用户 ， 开发者
+Zeabur 是 2C4G  专用 按 用 量计
+费
+是（ AI Hub ） 极 低 （ 模
+板 ）
+需 要多 模 型  failover
+核 心 建议
+模 型费 用 才 是大 头 。服务 器 成本 普 遍 已 降 到 很低 （ 9.9~99 元 / 年） ， 真 正 的 持 续 成本在于 模 型 调 用 。 选 平 台 时 重
+点 看 模 型 套 餐 价格 ， 而 不是 只 看服务 器 价格 。
+
+## Page 23
+11 本地安 装
+Local Installation
+本地安 装 适 合开发者和 想完 全 掌 控 数 据 的 用户 。 OpenClaw 是  TypeScript 项 目 ， 运 行在  Node.js 上 。
+系 统 要 求  System Requirements
+要 求 详 情
+Node.js >= 22 （ 强 制要 求 ）
+包管 理 器 npm  / pnpm  / bun 均 可
+m acOS 需 要  Xcode Com m and Line Tools
+Linux 标 准构 建 工 具 （ gcc, m ake ）
+W indows 强 烈 推 荐  W SL2
+方式 一： npm  全 局 安 装 （推 荐 ）  npm Global Install
+最推 荐 的 安 装 方式 ， 两条 命 令 搞 定 ：
+# 安装  OpenClaw
+npm install -g openclaw@latest
+# 初始化并安装守护进程
+openclaw onboard /-install-daemon
+onboard 命 令会 引 导 你 完 成 初 始配 置 ， 包 括 选 择模 型 、 配 置  API K ey 、 设置消 息 频 道等 。/-install-daemon
+参 数会同时安 装 守 护 进 程 ， 让  OpenClaw 在后 台持 续 运 行 。
+方式 二 ：一 键 脚 本安 装 （ m acOS / Linux ）  curl Install
+如果你不 想 手动安 装  Node.js ， 可以 使 用 官 方提 供 的一 键 安 装 脚 本 ：
+curl -fsSL https://openclaw.ai/install.sh | bash
+
+## Page 24
+注意
+此 命 令 仅适 用于  m acOS 和  Linux 。 W indows 用户请 使 用  W SL2 后 再 运 行 ， 或 通过  npm  方式安 装 。 安 装 命 令
+可能 随 版本更 新 变 化 ， 建议 以  官 方  G etting Started 页面 或  G itHub READM E 为 准 。
+脚 本会自动 检 测 系 统 环 境 、 安 装  Node.js （如 缺 失 ） 并完 成  OpenClaw 安 装 。
+m acOS 额 外 准 备  macOS Setup
+m acOS 用户在安 装 前 需 要 确 保已 安 装  Xcode Com m and Line Tools ：
+xcode-select /-install
+如果你 需 要 使 用  iM essage 频 道 或  Apple Notes 技能 ， 这 些 依 赖  m acOS 原 生 的  AppleScript 能力 ， 只 有 在
+m acOS 上 才 能 运 行 。
+W indows 用户注意  Windows via WSL2
+注意
+OpenClaw 官 方 强 烈 推 荐  W indows 用户通过  W SL2 （ W indows Subsystem  for Linux ） 运 行 。 直 接在
+W indows 原 生 环 境 下 运 行可能 遇 到 路 径 、 权 限 等 兼 容 性问题 。
+安 装  W SL2 后 ， 在  U buntu 终 端 内 按  Linux 流程 安 装即 可 。
+守 护 进 程  Daemon
+守 护 进 程 让  OpenClaw 在后 台持 续 运 行 ， 即使 关 闭终 端 也 不会 中 断 。 不同系 统使 用不同 的 进 程管 理方式 ：
+系 统 进 程管 理 说明
+m acOS launchd m acOS 原 生服务 管 理 ， 开机自 启
+Linux system d Linux 标 准 服务 管 理 ，systemctl 控 制
+安 装 守 护 进 程 后 ， OpenClaw G ateway 会在  ws://127.0.0.1:18789 持 续 监 听 。
+
+## Page 25
+12 Docker 部 署
+Docker Deployment
+Docker 部 署 适 合 需 要 环 境 隔 离 、 方 便 迁 移 、 或 在服务 器 上长 期运 行 的 场 景 。
+docker-com pose 快 速 启 动  Quick Start
+OpenClaw 仓 库 内 置 了  docker-compose.yml，一 条 命 令 即 可 启 动 ：
+# 克隆仓库
+git clone https://github.com/openclaw/openclaw.git
+cd openclaw
+# 启动
+docker-compose up -d
+镜 像变 体  Image Variants
+变 体 说明 适 用 场 景
+标 准 镜 像 完 整功 能 ， 包 含 所 有 扩 展 依 赖 一 般 使 用 ， 功 能全
+slim  变 体 多 阶 段 构 建 ， 体 积 更小 资 源 受 限 环 境 ， CI/CD
+sandbox 沙 箱环 境 （ Dockerfile.sandbox ） 安全 隔 离 ， 代码 执 行
+sandbox-browser 含浏 览器 的 沙 箱 需 要 浏 览器 自动化
+使 用  slim  变 体 ： 在  docker-compose.yml 中 设置 环 境 变 量  OPENCLAW_VARIANT=slim。 v2026.3.7 起支持 扩 展
+依 赖 预 烘 焙 ， 容 器 镜 像 可 预 装 扩 展 依 赖 ， 减 少 启 动时 的 安 装 等 待 。
+挂 载目 录  Volume Mounts
+Docker 部 署 需 要 挂 载两 个关 键 目 录 ， 确 保 数 据 持 久 化 ：
+volumes:
+  - ~/.openclaw:/root/.openclaw        # 配置和状态数据
+  - ~/openclaw/workspace:/workspace    # ⼯作空间（ YAML 配置⽂件）
+
+## Page 26
+重 要 ：不 挂 载 这 两 个 目 录 ， 容 器 重 启 后所 有 配 置 和对话 记 录 都 会 丢 失 。~/.openclaw 存 放运 行 状 态 ，
+workspace 存 放  YAM L 配 置 文 件 。
+端 口 映 射  Port Mapping
+OpenClaw G ateway 默 认 监 听  18789 端 口 （ W ebSocket ） ， W eb U I 默 认使 用  3000 端 口 。 在  docker-
+compose.yml 中 配 置 端 口 映 射 ：
+ports:
+  - "18789:18789"    # Gateway WebSocket
+  - "3000:3000"      # Web UI
+Podm an 兼 容  Podman Support
+OpenClaw 同 样支持  Podm an 运 行 。 Podm an 是  Docker 的 无 守 护 进 程 替 代 方 案 ， 命 令 基 本 兼 容 ：
+# 使⽤  Podman 启动
+podman-compose up -d
+对于 需 要  rootless 容 器 运 行 的 环 境 （如 企 业安全 策 略 要 求 ） ， Podm an 是更合 适 的 选 择 。 v2026.3.8 起 ，
+OpenClaw 会自动 检 测  SELinux 模 式 并 添 加  :Z 卷 重 新 标记 ， 修 复 了  Fedora/RHEL 等发行版上 的  EACCES 权
+限 错 误 。
+
+## Page 27
+13 国内 云 厂 商 一 键 部 署
+Cloud Deployment in China
+这是大多数国内用户 的 首 选 方 案 。 所 有 主 流 云 厂 商都已支持  OpenClaw 一 键 部 署 ， 差异 主要在 价格 策
+略 和  IM  生 态集 成上 。
+阿 里 云  Alibaba Cloud
+国内社区资 源 最 丰 富 的 平 台 ， 镜 像 预 装 ， 开 箱 即 用 。
+项 目 详 情
+配 置 2vCPU  + 2G iB 内 存  + 40G iB ESSD 系 统 盘
+系 统 Alibaba Cloud Linux 3.2104 LTS 64 位 ， 预 装  OpenClaw 镜 像
+价格 限 时 秒杀  9.9 元 / 月， 包 年 常规 优 惠 低至  68 元 / 年
+模 型 默 认 内 置  qwen3.5-plus ； 百 炼  Coding Plan Lite 首 月  10 元 （ 18,000 次 / 月 ）
+IM  支持 钉钉 、 飞 书 等（通过  openclaw-china 插 件 ）
+1 一 键购买
+进入活动页 ， 购买 预 装  OpenClaw 镜 像 的 轻 量应 用服务 器 。 镜 像 版本  OpenClaw 2026.2.26 。
+2 放 通 端 口  + 配 置
+在安全 组 中 放 通  18789 （ G ateway ）和  3000 （ W eb U I ） 端 口 ， 配 置百 炼  API K ey 。
+3 访 问  W eb U I
+浏 览器 访 问  http:// 你的 IP:3000， 进入  OpenClaw 管 理 界 面 ， 可 选集 成 钉钉 / 飞 书 等  IM 。
+注意 秒杀 价格 ：9.9 元 / 月 是 限 时 秒杀 价 ， 需 要 抢 。 常规价 不 算 最 便 宜 ， 且续 费价格比 新 购 高不 少 。 如果你不
+急 ， 可以等下 一 波 活动 。
+腾 讯 云  Tencent Cloud
+四 大  IM  全面 支持 ， Coding Plan 模 型 套 餐 性 价比 高 。
+
+## Page 28
+项 目 详 情
+配 置 推 荐  2 核 4G （ 黄 金 配 置 ） ， 最 低  2 核 2G  可 运 行
+价格 新 人 包  2 核 4G  约  17 元 / 月，一 年  99 元起
+模 型 Coding Plan 首 月  7.9 元起 ， 含  HY 2.0 Instruct 、 G LM -5 、 kim i-k2.5 、 M iniM ax-M 2.5 等
+IM  支持 企 微 、 QQ 、 钉钉 、 飞 书 （ 四 大  IM  全 覆 盖 ）
+续 费 支持 「 限 时同 价 续 费 」 活动 ， 避 免 续 费 刺 客
+1 购买  Lighthouse 实 例
+在 腾 讯 云 轻 量应 用服务 器 页面 购买 实 例 。
+2 选 择  OpenClaw 模 板
+应 用 模 板  →  AI 智 能体  →  OpenClaw ，一 键 安 装 。
+3 配 置 模 型  + 接入  IM
+购买  Coding Plan 获 取 模 型 调 用能力 ， 然 后接入 企 微 /QQ/ 飞 书 / 钉钉 。
+百 度 智 能 云  Baidu Cloud
+试 错 成本最 低 ： 0.01 元 首 月 体 验 ， 全图 形界 面 操 作 。
+项 目 详 情
+配 置 推 荐  2 核 4G  4M  带 宽 （ 轻 量应 用服务 器 ）
+价格 首 月 体 验  0.01 元 （ 每 日 限量  500 台 ） ， 常规  70~140 元 / 月
+模 型 千 帆 平 台集 成文心系 列 、 Qwen 系 列 、 DeepSeek 系 列
+特 色 百 度 搜索 / 百 度 百 科 独 有 能力 ；千 帆  7 款 官 方  Skills 已 上线  ClawHub
+1 购买 服务 器
+购买 轻 量应 用服务 器 ， 选 择  OpenClaw 镜 像 。
+2等 待 自动安 装
+系 统 自动 完 成 环 境 安 装 和服务 启 动 。
+
+## Page 29
+3 配 置 模 型
+页面 选 择模 型 ， 平 台 自动 完 成 千 帆  API K ey 创建 与 配 置 。
+4对接  IM  渠 道
+按 需 接入 钉钉 、 飞 书 等 消 息 频 道 。
+注意
+首 月  0.01 元 优 惠 每 日 限量  500 台 ， 需 要 抢 。 续 费价格 较 高（ 70~140 元 / 月 ） ， 建议 仅 作体 验 使 用 。
+华 为 云  Huawei Cloud
+企 业 级 安全与合 规 能力最 强 ， 适 合 已 在 华 为生 态 的 企 业用户 。
+项 目 详 情
+配 置 Flexus L 实 例 ， 需 创建 弹 性公 网  IP + 安全 组
+价格 ~85~155 元 / 月， 无特 别 突 出 的新 用户 优 惠
+模 型 需 在  M aaS 控 制 台单 独 开通  AI 模 型
+部 署 步 骤 5步 + （ 创建 实 例  →  EIP →  安全 组  →  安 装  →  配模 型 ）
+优 势 企 业 级 安全合 规 、 支持 自动 扩 展 、 M aaS 模 型 丰 富
+华 为 云 的 部 署 步 骤 相对 较 多 ， 需 要 单 独 配 置 弹 性公 网  IP 、 安全 组 、 COC 服务等 。 对个人用户不 够 友好 ， 但 如果
+你 的 企 业 已 在 华 为 云 生 态 内 ， 这是最合 规 的 选 择 。
+火山引 擎  Volcengine
+飞 书深 度 集 成 ， 19.8 元 / 月的 服务 器 + 模 型 组 合 套 餐 是 目 前 综 合性 价比 最高 的 方 案 。
+
+## Page 30
+项 目 详 情
+配 置 推 荐  2 核 4G ， 支持 云 服务 器 和 云 手机 两种 部 署 方式
+价格 活动 价  9.9 元 / 月 ； 方 舟  Coding Plan 组 合 套 餐  19.8 元 / 月 （服务 器 + 模 型 ）
+模 型 方 舟 平 台 模 型 丰 富 ， 内 置 可用
+IM  支持 飞 书 （ 深 度 集 成） 、 企 微 、 钉钉 、 QQ
+特 色 云 手机部 署 方式 独 特 ， 可 运 行 移 动 端 任 务
+1 购买云 服务 器
+购买云 服务 器 或 云 手机 ， 选 择  OpenClaw 应 用 模 板 。
+2 配 置 方 舟 模 型
+在 火山 方 舟 平 台选 择模 型 ， 配 置  Coding Plan 。
+3接入 飞 书
+接入 飞 书 / 企 微 / 钉钉 /QQ 。 飞 书 用户推 荐直 接 使 用 深 度 集 成方 案 。
+扣 子 编程  Coze Code
+零 门 槛 方 案 ： 不 需 要服务 器 、 不 需 要 写 代码 、 不 需 要 配环 境 。 1 分 钟 完 成部 署 。
+项 目 详 情
+配 置 无 需 服务 器 ， 完 全在 扣 子 编程 平 台 上 运 行
+价格 必 须 订 阅 会 员才 能部 署  OpenClaw ： ¥49/ 月 （ 基 础 ） 或  ¥99/ 月 （进 阶 ） ， 免费 版不 支持
+模 型 内 置 多个 模 型 可 选 ： Seed 2.0 、 DeepSeek 、 G LM -4.7 等 ， 也 可接入 第 三方  API
+特 色 模 型 、 联 网 搜索 、 生图  Skill 全部 默 认 配 好 ； 扣 子 编程  Skills 可 直 接加 载
+1进入 扣 子 编程
+访 问  code.coze.cn，点 击 「 一 键 部 署  OpenClaw 」 或从 优 秀 案 例 创建 副 本 。
+2 确 认 部 署
+确 认 后 ， 模 型 / 联 网 / 生图全部 默 认 配 置 好 ， 部 署 后 持 续 在线 。
+
+## Page 31
+扣 子 编程 的 限 制 ：必 须 订 阅  ¥49/ 月 起 的 会 员才 能部 署  OpenClaw （ 免费 版不 支持 ） ； 自定 义 程 度不如自 建 服务
+器 ； 数 据存 储 在 第 三方平 台 。 如果你对成本 敏 感 ， 自 建 方 案 （ 腾 讯 云 / 火山引 擎  + DeepSeek ， 约  ¥19/ 月 起 ）对
+技 术 用户性 价比 更高 。
+海 外平 台  International Platforms
+Sealos
+K 8s 原 生 云 平 台 ， 支持  7 天 免费 试 用 。 通过  Devbox 云 开发 环 境 一 键 部 署 ， 按 用 量计费 。 适 合 有 容 器 化 需 求 的 开
+发者 ， 但需 要 一 定 的  K 8s 知 识 ， 且 没 有 专门 针 对  OpenClaw 的 预 置 模 板 。
+Zeabur
+模 板 部 署 ， 已被 部 署 超 过  29,000 次 。 最大 亮 点 是  AI Hub 内 置 多 模 型  failover 链 ： glm -4.7-flash →  grok-4-fast
+→  m inim ax-m 2.5 →  kim i-k2.5 →  qwen-3-235b →  gpt-5-m ini 。 主要面 向 海 外 / 台 湾 市 场 ， 必 须 使 用专用服务
+器 （ Dedicated Server ） 。
+Railway
+真 正 的一 键 部 署 ， 全 程 浏 览器 操 作 。 提 供  $5/ 月 免费 额 度 ， 轻 度 使 用可 零 成本 。 多 种 模 板 可 选 （ 标 准 / 快 速 启
+动 /All-in-One ） ， 部 署 成 功 率  96~100% 。 海 外平 台 ， 国内 访 问 需 要科学上 网。
+按 场 景 推 荐  Recommendations by Scenario
+场 景 首 选 备 选 理 由
+零 基 础 想 最 快 体 验 扣 子 编程 百 度 云 不 需 要服务 器 ， 2 步 部 署 ， 内 置 模 型 （ 需 ¥49/ 月 起 会 员 ）
+个人长 期使 用 ， 预算 敏 感 火山引 擎 阿 里 云 19.8 元 / 月 （服务 器 + 模 型 ） ， 综 合最 划算
+飞 书 重 度用户 火山引 擎 扣 子 编程 同为 字节 系 ， 飞 书深 度 集 成
+企 微 /QQ 生 态 腾 讯 云 — 四 大  IM  原 生 支持 ， Coding Plan 7.9 元起
+企 业 级 部 署 ， 合 规 优先 华 为 云 阿 里 云 安全合 规 能力最 强
+开发者 / 海 外用户 Railway Zeabur 一 键 部 署 ， 免费 额 度 ， 开发者体 验 极 佳
+
+## Page 32
+14 首次 配 置
+Initial Configuration
+无论 哪 种 部 署 方式 ， 安 装完 成后 都 需 要进行首次 配 置 。 这 里 覆 盖 最关 键 的 几 个 配 置 项 。
+Gateway 认证设置  Gateway Auth
+注意
+v2026.3.7 Breaking Change ：G ateway 认证 现在要 求 显 式 设置  gateway.auth.mode。 不 设置将导 致
+G ateway 无法 启 动 。 这是为了 修 复此 前 暴 露 在 互 联 网 上 的  30,000+ 未 认证 实 例 的 安全 隐 患 。
+在  ~/.openclaw/workspace 目 录下 的 配 置 文 件 中 设置认证 模 式 ：
+# 选择⼀种认证模式
+gateway:
+  auth:
+    mode: token      # ⽅式⼀： Token 认证（推荐⽤于  API 集成）
+    # 或
+    mode: password   # ⽅式⼆：密码认证（推荐⽤于  Web UI 访问）
+模 型选 择 与  API Key 配 置  Model & API Key
+OpenClaw 支持 多 模 型 切 换 ， 你 需 要 至 少 配 置 一 个 模 型 的  API K ey 。 常见 的 选 择 ：
+模 型 来 源 获 取 方式 说明
+阿 里 云 百 炼 百 炼 平 台 申 请 国内首 选 ， qwen3.5-plus 等 模 型
+腾 讯 云  Coding Plan 腾 讯 云购买 多 模 型 套 餐 ， 首 月  7.9 元
+火山 方 舟 方 舟 平 台 申 请 豆 包 系 列模 型
+Anthropic API console.anthropic.com Claude 系 列模 型 ， 按 量 付 费
+OpenAI API platform .openai.com G PT 系 列模 型 ， 按 量 付 费
+Ollam a （本地） 本地安 装  Ollam a 免费 ， 需 要 足 够 的 本地 算 力
+
+## Page 33
+核 心 建议
+如果你 使 用 的 是国内 云 厂 商 的一 键 部 署 方 案 ， 模 型 和  API K ey 通 常 在 购买 时 已 自动 配 置 好 。 只 有 本地安 装 和
+Docker 部 署 才 需 要手动 配 置 。
+版本更 新  Updates
+OpenClaw 几 乎 每 天 都 有新 版本发 布 。 使 用以下 命 令更 新：
+# 更新到最新稳定版（推荐）
+openclaw update /-channel stable
+# 更新到  Beta 版（尝鲜）
+openclaw update /-channel beta
+# 更新到开发版（最新功能，可能不稳定）
+openclaw update /-channel dev
+三个更 新 渠 道 的 区 别 ：
+渠 道 更 新 频 率 稳 定性 适 合人 群
+stable 每周 数次 高 大多数用户
+beta 几 乎 每 天 中 想 尝 鲜 新 功 能 的 用户
+dev 持 续 低 开发者 、 贡 献 者
+诊 断 检 查  Diagnostics
+安 装完 成后 ， 运 行 诊 断命 令 检 查 环 境 是 否 正 常 ：
+openclaw doctor
+这个 命 令会 检 查 ：
+Node.js 版本是 否 满 足 要 求 （ >= 22 ）
+必 要 的 系 统 依 赖 是 否 已 安 装
+G ateway 连 接是 否 正 常
+已 配 置 的 模 型  API K ey 是 否 有 效
+守 护 进 程 状 态
+网 络连 通性
+
+## Page 34
+如果 有 任何 问题 ，openclaw doctor 会 给 出 具 体 的 修 复建议 。 这是 排查 问题 的 第 一 步 。
+本地备 份  Backup (v2026.3.8+)
+v2026.3.8 新 增 了本地备 份 工 具 ， 在 执 行 破 坏 性 操 作前可以 快 速 创建 和 验 证 备 份 ：
+# 创建完整备份
+openclaw backup create
+# 仅备份配置⽂件
+openclaw backup create /-only-config
+# 验证备份完整性
+openclaw backup verify
+核 心 建议
+养 成定 期 备 份 的 习 惯 。 特 别 是在 升 级 版本 或 修改配 置 前 ， 先 跑 一 次  openclaw backup create， 出问题可以
+快 速 回 滚 。
+推 荐 版本 ：截 至  2026 年  3 月  11 日， 推 荐使 用  v2026.3.8 稳 定版 。 该 版本在  v2026.3.7 的 基 础 上 增 加了  ACP 身
+份 验 证 、 本地备 份 工 具 和  12+ 安全 补 丁 。
+15 渠 道 概 览
+Channel Overview
+OpenClaw 通过  Gateway 架 构 统 一 连 接  20+ 聊 天平 台 。 所 有 渠 道 共享 同 一 套 三 步 接入 模 式 ： 创建 凭 证
+→  写 入 配 置  →  启 动  Gateway 。
+统 一 接入 流程
+在平 台创建 凭 证 → 写 入  openclaw.yam l → 启 动  G ateway → 完 成 配 对
+可以同时 运 行多个  channel ， 消 息自动 路由 到对 应 平 台 。 配 对 模 式（dmPolicy: pairing） 默 认 启 用 ， 未 知发
+送 者 需 要 验 证码才 能与  bot 对话 。
+
+## Page 35
+完 整 平 台 列 表
+渠 道 SDK / 实现 类 型 难 度 耗 时
+Telegram gram mY 内 置 极 简 5 分 钟
+Discord discord.js 内 置 简单 15-20 分 钟
+W hatsApp Baileys 内 置 中 等 10-15 分 钟
+Slack Bolt 内 置 中 等 25-40 分 钟
+Signal Signal-CLI 内 置 中 等 20-30 分 钟
+iM essage BlueBubbles 扩 展 中 等 偏 难 30-45 分 钟
+G oogle Chat 官 方  API 内 置 中 等 15-20 分 钟
+LINE 官 方  API 扩 展 中 等 15-20 分 钟
+M icrosoft Team s 官 方  API 扩 展 中 等 20-30 分 钟
+M atrix 协 议 实现 扩 展 中 等 15-20 分 钟
+M atterm ost 官 方  API 扩 展 中 等 15-20 分 钟
+IRC 协 议 实现 扩 展 中 等 10-15 分 钟
+Nostr 协 议 实现 扩 展 中 等 15-20 分 钟
+Twitch 官 方  API 扩 展 中 等 15-20 分 钟
+Synology Chat 官 方  API 扩 展 中 等 15-20 分 钟
+BlueBubbles API 扩 展 中 等 偏 难 30-45 分 钟
+Zalo API 扩 展 中 等 15-20 分 钟
+Nextcloud Talk API 扩 展 中 等 15-20 分 钟
+Tlon 协 议 实现 扩 展 中 等 15-20 分 钟
+QQ 官 方 插 件 插 件 简单 5 分 钟
+飞 书 官 方  API 内 置 插 件 中 等 15-20 分 钟
+
+## Page 36
+渠 道 SDK / 实现 类 型 难 度 耗 时
+钉钉 社区 插 件 插 件 中 等 20-30 分 钟
+企 业微信 社区 插 件 插 件 中 等 20-30 分 钟
+微信  ClawBot 微信 官 方 插 件 （ iLink 协 议 ） 官 方 简单 5-10 分 钟
+微信（ 旧 方 案 ） 社区  / 第 三方 插 件 复 杂 1 小时 +
+浏 览器 （ Chrom e ） Browser Relay 扩 展 内 置 （ v3.13 新 增 ） 简单 5-10 分 钟
+新 手推 荐排 序
+从 易 到 难 推 荐 ：Telegram （最 简单 ， 5 分 钟 零 门 槛 ） →  QQ （国内首 选 ， 扫 码即 用） →  浏 览器 Chrom e （ 5 分
+钟 ， 直 接接 管已 登录 账 号） →  Discord （社区 场 景 佳 ） →  飞 书 （国内 企 业） →  钉钉 （社区 插 件 成 熟 ） →
+W hatsApp （ 海 外 日 常 通 讯 ）
+梯 队 平 台 推 荐 理 由
+第 一 梯
+队
+5-10 分
+钟
+Telegram 、 QQ Telegram  不 需 公 网  IP 、 不 需 反 向 代 理 ， 本地  long-polling 即 可 运 行 。 QQ
+有 腾 讯官 方 支持 ， 扫 码  1 分 钟 绑 定 。
+第二 梯
+队
+15-20
+分 钟
+Discord 、 飞 书 Discord 文 档齐 全 ， 权 限设置 步 骤 略 多 但 清 晰 。 飞 书 自  OpenClaw 2026.2
+起 内 置支持 ， 适 合国内 企 业 。
+第 三 梯
+队
+25-40
+分 钟
+W hatsApp 、 Slack 、 钉
+钉 、 企 业微信
+W hatsApp 最 受 欢 迎但  session 可能过 期 。 Slack 权 限 配 置 较 多 。 钉钉 和
+企 业微信社区 插 件 成 熟 。
+第四 梯
+队
+需 额 外
+条件
+iM essage 、 微信个人号 iM essage 需 要  M ac 常 开 运 行  BlueBubbles 。 微信个人号 没 有 官 方  API ，
+封 号 风 险 始 终 存 在 。
+
+## Page 37
+16 国 际 平 台 接入
+International Platforms
+本 章 覆 盖 六 大国 际 平 台 的 详 细 接入 步 骤 。 每 个平 台从创建 凭 证 到 完 成对话 的 全 流程 。
+Telegram  推荐⼊⻔  · 5 分钟  · 零⻔槛
+Telegram  是  OpenClaw 官 方推 荐 的 入门 渠 道 。 使 用  long-polling 模 式 ， bot 主动 轮 询  Telegram  服务 器 拉 取消
+息 ， 不 需 要公 网  IP 、 反 向 代 理 或 端 口转 发 。 本地开发 、 NAT 后面 、 防 火 墙 内 都 能正 常 工作 。
+1 找 到  @ BotFather
+在  Telegram  搜索  @BotFather， 这是  Telegram  官 方 的  Bot 管 理工 具 。 向 它 发 送  /newbot 命 令 。
+2 创建  Bot
+按 提 示设置  bot 的 显 示 名 称 和  usernam e （ 必 须 以  bot 结 尾 ， 如  my_openclaw_bot） 。 创建 成 功 后 ，
+BotFather 会 返 回 一 个  Bot Token 。
+3 配 置 到  OpenClaw
+将  Token 写 入  openclaw.yaml：
+channels:
+  telegram:
+    enabled: true
+    botToken: "YOUR_BOT_TOKEN"
+    dmPolicy: pairing  # 需配对码才能使⽤
+4启 动 并 配 对
+重 启  G ateway 。 在  Telegram  中 给 你 的  bot 发 送 任 意 消 息 ， G ateway 会 返 回 配 对 码 ， 输 入后 即 可开 始 对
+话 。
+核 心 建议
+Telegram  的  Bot API 9.5 （ 2026 年 3 月 ） 新 增 了  sendMessageDraft 功 能 。 国内用户 需 要 代 理 访 问
+Telegram 

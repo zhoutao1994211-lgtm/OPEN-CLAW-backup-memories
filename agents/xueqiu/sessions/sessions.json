@@ -1,7 +1,7 @@
 {
   "agent:xueqiu:feishu:direct:ou_9c391e720ed4088c95681ebeada5dba1": {
-    "sessionId": "e01dd94c-0be0-4446-afb4-24ae6ce54e8b",
-    "updatedAt": 1774802667681,
+    "sessionId": "2f502dc8-a355-40f2-a1a8-2c39e59cce88",
+    "updatedAt": 1774866082450,
     "systemSent": true,
     "abortedLastRun": false,
     "authProfileOverride": "minimax-portal:default",
@@ -25,7 +25,7 @@
       "to": "user:ou_9c391e720ed4088c95681ebeada5dba1",
       "accountId": "xueqiu"
     },
-    "sessionFile": "C:\\Users\\Administrator\\.openclaw\\agents\\xueqiu\\sessions\\e01dd94c-0be0-4446-afb4-24ae6ce54e8b.jsonl",
+    "sessionFile": "C:\\Users\\Administrator\\.openclaw\\agents\\xueqiu\\sessions\\2f502dc8-a355-40f2-a1a8-2c39e59cce88.jsonl",
     "compactionCount": 0,
     "skillsSnapshot": {
       "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nWhen a skill file references a relative path, resolve it against the skill directory (parent of SKILL.md / dirname of the path) and use that absolute path in tool commands.\n\n<available_skills>\n  <skill>\n    <name>feishu-doc</name>\n    <description>Feishu document read/write operations. Activate when user mentions Feishu docs, cloud docs, or docx links.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-drive</name>\n    <description>Feishu cloud storage file management. Activate when user mentions cloud space, folders, drive.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-perm</name>\n    <description>Feishu permission management for documents and files. Activate when user mentions sharing, permissions, collaborators.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-wiki</name>\n    <description>Feishu knowledge base navigation. Activate when user mentions knowledge base, wiki, or wiki links.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:&quot;acp&quot;), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gh-issues</name>\n    <description>Fetch GitHub issues, spawn sub-agents to implement fixes and open PRs, then monitor and address PR review comments. Usage: /gh-issues [owner/repo] [--label bug] [--limit 5] [--milestone v1.0] [--assignee @me] [--fork user/repo] [--watch] [--interval 5] [--reviews-only] [--cron] [--dry-run] [--model glm-5] [--notify-channel -1002381931352]</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>healthcheck</name>\n    <description>Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>node-connect</name>\n    <description>Diagnose OpenClaw node connection and pairing failures for Android, iOS, and macOS companion apps. Use when QR/setup code/manual connect fails, local Wi-Fi works but VPS/tailnet does not, or errors mention pairing required, unauthorized, bootstrap token invalid or expired, gateway.bind, gateway.remote.url, Tailscale, or plugins.entries.device-pair.config.publicUrl.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create, edit, improve, or audit AgentSkills. Use when creating a new skill from scratch or when asked to improve, review, audit, tidy up, or clean up an existing skill or SKILL.md file. Also use when editing or restructuring a skill directory (moving files to references/ or scripts/, removing stale content, validating against the AgentSkills spec). Triggers on phrases like &quot;create a skill&quot;, &quot;author a skill&quot;, &quot;tidy up a skill&quot;, &quot;improve this skill&quot;, &quot;review the skill&quot;, &quot;clean up the skill&quot;, &quot;audit the skill&quot;.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>cold-email</name>\n    <description>Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Covers subject lines, opening lines, body copy, CTAs, personalization, and multi-touch follow-up sequences.</description>\n    <location>~/.agents\\skills\\copywriting\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>deep-research</name>\n    <description>Conducts enterprise-grade research with multi-source synthesis, citation tracking, and verification. Produces citation-backed reports through a structured pipeline with source credibility scoring. Triggers on &quot;deep research&quot;, &quot;comprehensive analysis&quot;, &quot;research report&quot;, &quot;compare X vs Y&quot;, &quot;analyze trends&quot;, or &quot;state of the art&quot;. Not for simple lookups, debugging, or questions answerable with 1-2 searches.</description>\n    <location>~/.agents\\skills\\deep-research\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>documentation-writer</name>\n    <description>Diátaxis Documentation Expert. An expert technical writer specializing in creating high-quality software documentation, guided by the principles and structure of the Diátaxis technical documentation authoring framework.</description>\n    <location>~/.agents\\skills\\documentation-writer\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-bot-builder</name>\n    <description>Build and configure Feishu (Lark) bots with OpenClaw. Use when user wants to create a new Feishu bot, add a new Feishu app/channel, configure multi-account Feishu support, or set up Feishu bot capabilities. Triggers on phrases like &quot;create feishu bot&quot;, &quot;add feishu channel&quot;, &quot;new feishu app&quot;, &quot;configure feishu account&quot;.</description>\n    <location>~/.agents\\skills\\feishu-bot-builder\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>jimeng-api-image-gen</name>\n    <description>(project - Skill) Generate AI images using Volcengine Jimeng API 4.0. Use when users request image generation from text prompts, image-to-image editing, or batch image creation. Triggers include &quot;generate image&quot;, &quot;create picture&quot;, &quot;AI image&quot;, &quot;Jimeng&quot;, &quot;Seedream&quot;, or any request involving AI-powered image creation from descriptions.</description>\n    <location>~/.agents\\skills\\jimeng-api-image-gen\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>personal-productivity</name>\n    <description>Help users manage their time and tasks more effectively. Use when someone is overwhelmed with work, struggling with focus, trying to balance multiple responsibilities, or asking how to get more done.</description>\n    <location>~/.agents\\skills\\personal-productivity\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>web-scraping</name>\n    <description>Web scraping with anti-bot bypass, content extraction, undocumented APIs and poison pill detection. Use when extracting content from websites, handling paywalls, implementing scraping cascades or processing social media. Covers requests, trafilatura, Playwright with stealth mode, yt-dlp and instaloader patterns.</description>\n    <location>~/.agents\\skills\\web-scraping\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>writing-skills</name>\n    <description>Use when creating new skills, editing existing skills, or verifying skills work before deployment</description>\n    <location>~/.agents\\skills\\writing-skills\\SKILL.md</location>\n  </skill>\n</available_skills>",
@@ -364,14 +364,14 @@
       "version": 0
     },
     "status": "done",
-    "startedAt": 1774802643376,
+    "startedAt": 1774865964129,
     "modelProvider": "minimax-portal",
     "model": "MiniMax-M2.7",
     "contextTokens": 204800,
     "systemPromptReport": {
       "source": "run",
-      "generatedAt": 1774802643318,
-      "sessionId": "e01dd94c-0be0-4446-afb4-24ae6ce54e8b",
+      "generatedAt": 1774865964091,
+      "sessionId": "2f502dc8-a355-40f2-a1a8-2c39e59cce88",
       "sessionKey": "agent:xueqiu:feishu:direct:ou_9c391e720ed4088c95681ebeada5dba1",
       "provider": "minimax-portal",
       "model": "MiniMax-M2.7",
@@ -390,9 +390,9 @@
         "sandboxed": false
       },
       "systemPrompt": {
-        "chars": 30987,
-        "projectContextChars": 14116,
-        "nonProjectContextChars": 16871
+        "chars": 32472,
+        "projectContextChars": 15560,
+        "nonProjectContextChars": 16912
       },
       "injectedWorkspaceFiles": [
         {
@@ -455,8 +455,8 @@
           "name": "MEMORY.md",
           "path": "C:\\Users\\Administrator\\.openclaw\\agents\\xueqiu\\workspace\\MEMORY.md",
           "missing": false,
-          "rawChars": 792,
-          "injectedChars": 792,
+          "rawChars": 2236,
+          "injectedChars": 2236,
           "truncated": false
         }
       ],
@@ -542,8 +542,8 @@
         ]
       },
       "tools": {
-        "listChars": 97,
-        "schemaChars": 3541,
+        "listChars": 162,
+        "schemaChars": 4627,
         "entries": [
           {
             "name": "read",
@@ -562,18 +562,26 @@
             "summaryChars": 127,
             "schemaChars": 497,
             "propertiesCount": 5
+          },
+          {
+            "name": "exec",
+            "summaryChars": 181,
+            "schemaChars": 1086,
+            "propertiesCount": 12
           }
         ]
       }
     },
-    "inputTokens": 8,
-    "outputTokens": 699,
-    "cacheRead": 43194,
-    "cacheWrite": 1991,
-    "totalTokens": 45193,
+    "inputTokens": 4021,
+    "outputTokens": 2428,
+    "cacheRead": 102080,
+    "cacheWrite": 0,
+    "totalTokens": 102376,
     "totalTokensFresh": true,
-    "endedAt": 1774802667664,
-    "runtimeMs": 24288
+    "memoryFlushAt": 1774857930556,
+    "memoryFlushCompactionCount": 0,
+    "endedAt": 1774866082444,
+    "runtimeMs": 118315
   },
   "agent:xueqiu:feishu:group:oc_1336f3dc638298fb2dab356c5824db20": {
     "sessionId": "bbdc55b5-7522-43ff-b40e-a96ecbd08fcc",

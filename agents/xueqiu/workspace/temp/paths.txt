@@ -1,0 +1,4 @@
+C:\Users\Administrator\AppData\Roaming\npm\node_modules\openclaw\dist\extensions\feishu\skills\feishu-doc\SKILL.md
+C:\Users\Administrator\AppData\Roaming\npm\node_modules\openclaw\skills\pdf-smart-tool-cn\SKILL.md
+C:\Users\Administrator\.openclaw\skills\pdf-smart-tool-cn\SKILL.md
+C:\Users\Administrator\.agents\skills\pdf-smart-tool-cn\SKILL.md

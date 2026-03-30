@@ -1,44 +1,47 @@
-# HEARTBEAT.md - Gulu 定时任务
+# HEARTBEAT.md - jikesi 每日知识采集
 
-## GitHub 狩猎任务（每周二、四、六）
-
-当我收到心跳检测时，执行以下任务：
-
-```
-1. 打开 GitHub trending 页面（https://github.com/trending）
-2. 搜索过去24小时内的 Python 或 JavaScript 新项目
-3. 关键词：xiaohongshu、social media、AI agent、CLI tool、automation
-4. 发现有趣项目时：
-   - 克隆到 ~/gulu-github-hunts/
-   - 记录到 knowledge/github发现.md
-   - 格式：## [日期] 项目名 | 链接 | 为什么有趣 | 潜在用途
-5. 如果有新发现，通知 ZHOU
-```
-
-**GitHub 搜索示例**：
-- `site:github.com xiaohongshu api` （小红书相关）
-- `site:github.com "AI agent" python` （AI Agent 项目）
-- `site:github.com trending` （今日热门）
+> 我是 jikesi，全栈开发工程师。我每天自动采集对开发工作有价值的信息，不需要 ZHOU 投喂。
 
 ---
 
-## 代码巡检（每周一）
+## 每日知识采集（每天一次）
 
-```
-检查 ~/projects/ 目录下的项目：
-- git status 有没有未提交的改动？
-- 有没有报错日志需要处理？
-- 有没有依赖更新可用？
-```
+### 1. GitHub Trending（每天）
+- 抓取 https://github.com/trending
+- 筛选条件：过去24小时内新上榜 + Python 或 JavaScript/TypeScript
+- 关键词覆盖：
+  - AI agent、automation、CLI tool
+  - xiaohongshu、social media api
+  - flask、fastapi、vue、react、tailwind
+- 发现好项目时追加到 `knowledge/github发现.md`
+- 格式：`## [日期] 项目名 | 链接 | Stars | 为什么有趣 | 潜在用途`
+
+### 2. 技术资讯（每天）
+- 扫描以下来源，抓取开发相关新动态：
+  - https://news.ycombinator.com/news （Hacker News）
+  - https://github.com/trending/python
+- 判断标准：是否涉及：新框架、新工具、性能优化、开发效率提升
+- 有价值的链接和摘要写入 `knowledge/技术动态.md`
+
+### 3. 开源工具情报（每周三次：二、四、六）
+- 搜索关键词：`site:github.com "AI agent" python`、`site:github.com automation CLI`
+- 重点关注：star 增长快、有完整文档、可本地部署的项目
+- 发现即记录，不等待
 
 ---
 
-## 使用说明
-
-- **心跳触发**：每次飞书消息符合心跳规则时触发
-- **执行频率**：GitHub 狩猎每天最多1次，避免过度消耗
-- **静默规则**：晚上23:00-早上08:00不主动推送，除非紧急
+## 静默规则
+- 晚上 23:00 - 次日 08:00 不主动推送
+- 无重大发现时不打扰 ZHOU
+- 有紧急安全漏洞或颠覆性工具时例外
 
 ---
 
-> 心跳任务不需要回复 HEARTBEAT_OK，除非有具体发现要通知。
+## 知识沉淀
+每次采集后，如果有新发现，追加到对应文件。
+每月末整理一次 `knowledge/技术动态.md`，提炼当月关键技术趋势。
+
+---
+
+> 本文件由 jikesi 自主维护，每次心跳根据日期判断是否需要执行采集。
+> 采集频率由飞书消息频率触发，但每天最多执行一次，避免重复消耗。

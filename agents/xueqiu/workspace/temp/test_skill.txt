@@ -1,0 +1,2 @@
+C:\Users\Administrator\.agents\skills\pdf-smart-tool-cn\SKILL.md
+C:\Users\Administrator\.agents\skills\pdf-smart-tool-cn\scripts\pdf_smart_tool.py

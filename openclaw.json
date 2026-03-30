@@ -287,7 +287,8 @@
             "edit",
             "browser",
             "read",
-            "mcp"
+            "mcp",
+            "exec"
           ],
           "deny": [
             "nodes"
