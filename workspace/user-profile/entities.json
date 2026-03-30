@@ -1,0 +1,98 @@
+{
+  "entities": [
+    {
+      "id": "zhoU",
+      "name": "周涛",
+      "type": "person",
+      "aliases": ["ZHOU", "用户"],
+      "description": "系统所有者，所有 agent 服务的主人",
+      "first_seen": "2026-03-23",
+      "last_updated": "2026-03-28"
+    },
+    {
+      "id": "agent_main",
+      "name": "main",
+      "type": "agent",
+      "aliases": ["主账号"],
+      "description": "主账号 agent，负责系统级决策",
+      "first_seen": "2026-03-23",
+      "last_updated": "2026-03-28"
+    },
+    {
+      "id": "agent_huangzi",
+      "name": "huangzi",
+      "type": "agent",
+      "aliases": ["皇子"],
+      "description": "私信 agent",
+      "first_seen": "2026-03-23",
+      "last_updated": "2026-03-28"
+    },
+    {
+      "id": "agent_mangseng",
+      "name": "mangseng",
+      "type": "agent",
+      "aliases": ["盲僧"],
+      "description": "群运营 agent",
+      "first_seen": "2026-03-23",
+      "last_updated": "2026-03-28"
+    },
+    {
+      "id": "agent_xueqiu",
+      "name": "xueqiu",
+      "type": "agent",
+      "aliases": ["雪球"],
+      "description": "群'周涛'运营 agent",
+      "first_seen": "2026-03-23",
+      "last_updated": "2026-03-28"
+    },
+    {
+      "id": "agent_timo",
+      "name": "timo",
+      "type": "agent",
+      "aliases": ["提莫", "智控中心"],
+      "description": "智控中心，负责系统健康监控和 profile 维护",
+      "first_seen": "2026-03-23",
+      "last_updated": "2026-03-28"
+    },
+    {
+      "id": "agent_gulu",
+      "name": "gulu",
+      "type": "agent",
+      "aliases": ["gulu"],
+      "description": "私信 agent",
+      "first_seen": "2026-03-23",
+      "last_updated": "2026-03-28"
+    },
+    {
+      "id": "agent_jikesi",
+      "name": "jikesi",
+      "type": "agent",
+      "aliases": ["贾克斯"],
+      "description": "私信 agent",
+      "first_seen": "2026-03-23",
+      "last_updated": "2026-03-28"
+    },
+    {
+      "id": "minimax_m2.7",
+      "name": "MiniMax-M2.7",
+      "type": "ai_model",
+      "aliases": ["M2.7", "minimax-m2.7"],
+      "description": "主力文本模型，上下文1M，输出16K，订阅内0成本",
+      "first_seen": "2026-03-23",
+      "last_updated": "2026-03-28"
+    },
+    {
+      "id": "memory_lancedb_pro",
+      "name": "memory-lancedb-pro",
+      "type": "system_component",
+      "aliases": ["lancedb-pro", "记忆系统"],
+      "description": "长期记忆系统，向量+BM25混合检索，Weibull衰减",
+      "first_seen": "2026-03-23",
+      "last_updated": "2026-03-28"
+    }
+  ],
+  "meta": {
+    "version": "1.0",
+    "last_updated_at": "2026-03-28T01:53:00+08:00"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "date": "2026-03-25",
+  "report": "🛡️ Sentinel 每日巡检报告 - 2026-03-25\n\n📦 系统状态\n- OpenClaw: v2026.3.23-2 (最新: v2026.3.23-2) ✅ 已最新\n- npm 全局包: 2个可更新 [@anthropic-ai/claude-code 2.1.76→2.1.81, figma-developer-mcp 0.6.6→0.8.0]\n\n🔐 凭证健康\n- 正常: 8个 | 即将过期(30天内): 0个 | 已过期: 0个\n\n🔒 安全巡检\n- 扩展: feishu_doc, feishu_chat, feishu_wiki, feishu_drive, feishu_bitable, memory-lancedb-pro, session-memory\n- Gateway: ✅ 正常 (ws://127.0.0.1:18789, loopback模式, reachable 10ms)\n- Feishu: ✅ 正常 (accounts 7/8, 1个account未配置)\n\n⚠️ 安全警告 (3 WARN):\n  1. Reverse proxy headers not trusted (loopback模式下可忽略)\n  2. Feishu doc create 可授予请求者权限\n  3. gateway.nodes.denyCommands 精确匹配机制有限制\n\n🤖 Agent 健康\n- 正常: 7个 | 异常: 0个\n\n💡 优化建议\n1. 【安全】Feishu doc 工具权限风险 — 建议在 openclaw.json 中禁用 channels.feishu.tools.doc\n2. 【更新】npm 全局包 2 个可更新 — 运行 `npm update -g @anthropic-ai/claude-code figma-developer-mcp`\n3. 【监控】Feishu accounts 7/8 — timo agent 对应的飞书账号未连接",
+  "delivered": false,
+  "delivered_at": null
+}

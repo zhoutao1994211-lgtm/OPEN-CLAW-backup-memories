@@ -1,0 +1,26 @@
+# OpenClaw 敏感配置（不上云）
+credentials/
+logs/
+media/
+canvas/
+
+# OpenClaw 运行时文件（不含记忆）
+jobs.json
+update-check.json
+gateway.cmd
+
+# OS 临时文件
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Python / Node 运行时
+__pycache__/
+*.pyc
+node_modules/
+venv/

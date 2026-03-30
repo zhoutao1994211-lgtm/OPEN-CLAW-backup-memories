@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品牌设计最新调性调查报告 2025-2026</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color: #fff; overflow: hidden; }
+.slide { display: none; width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+.slide.active { display: flex; flex-direction: column; justify-content: center; padding: 0 8vw; }
+.slide-cover { justify-content: center; }
+.glow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.15; pointer-events: none; }
+.glow-1 { width: 60vw; height: 60vw; background: #00f5ff; top: -20vw; right: -10vw; }
+.glow-2 { width: 40vw; height: 40vw; background: #a855f7; bottom: -10vw; left: -10vw; }
+.glow-3 { width: 50vw; height: 50vw; background: #ff0080; top: 10vw; left: 30vw; }
+.title-main { font-size: 4.5vw; font-weight: 700; line-height: 1.3; margin-bottom: 2vw; color: #fff; }
+.title-sub { font-size: 2vw; color: #00f5ff; margin-bottom: 4vw; }
+.title-date { font-size: 1.2vw; color: #9ca3af; }
+.accent-bar { width: 0.6vw; height: 4vw; background: #00f5ff; margin-bottom: 2vw; }
+.accent-bar.magenta { background: #ff0080; }
+.accent-bar.orange { background: #ffa500; }
+.accent-bar.purple { background: #a855f7; }
+.accent-bar.green { background: #22c55e; }
+.accent-bar.yellow { background: #fbbf24; }
+.accent-bar.red { background: #f87171; }
+.slide-title { font-size: 3.2vw; font-weight: 700; margin-bottom: 2vw; }
+.section-label { font-size: 1.5vw; color: #00f5ff; font-weight: 600; margin-bottom: 1.5vw; }
+.section-label.magenta { color: #ff0080; }
+.section-label.orange { color: #ffa500; }
+.section-label.purple { color: #a855f7; }
+.section-label.green { color: #22c55e; }
+.section-label.yellow { color: #fbbf24; }
+.section-label.red { color: #f87171; }
+.point-list { list-style: none; }
+.point-list li { font-size: 1.5vw; color: #9ca3af; margin-bottom: 1.2vw; padding-left: 1.5vw; position: relative; line-height: 1.6; }
+.point-list li::before { content: "•"; position: absolute; left: 0; color: #00f5ff; }
+.point-list.magenta li::before { color: #ff0080; }
+.point-list.orange li::before { color: #ffa500; }
+.point-list.purple li::before { color: #a855f7; }
+.point-list.green li::before { color: #22c55e; }
+.point-list.yellow li::before { color: #fbbf24; }
+.point-list.red li::before { color: #f87171; }
+.kw-line { font-size: 2.2vw; color: #fff; margin: 2vw 0; letter-spacing: 0.1vw; }
+.kw-highlight { color: #00f5ff; font-weight: 700; }
+.summary-text { font-size: 1.4vw; color: #9ca3af; margin-top: 2vw; font-style: italic; }
+.nav { position: fixed; bottom: 2vw; left: 50%; transform: translateX(-50%); display: flex; gap: 0.8vw; z-index: 100; }
+.nav button { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 0.6vw 1.5vw; border-radius: 0.5vw; cursor: pointer; font-size: 1vw; transition: all 0.2s; }
+.nav button:hover { background: rgba(0,245,255,0.2); border-color: #00f5ff; }
+.progress { position: fixed; bottom: 0; left: 0; height: 0.2vw; background: #00f5ff; transition: width 0.3s; }
+.page-num { position: fixed; bottom: 2vw; right: 3vw; font-size: 1vw; color: #9ca3af; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.slide.active > * { animation: fadeIn 0.5s ease forwards; }
+.slide.active .glow { animation: fadeIn 1s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<div class="slide slide-cover active" id="s1">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="title-main">品牌设计最新调性调查报告</div>
+  <div class="title-sub">2025-2026 设计趋势与品牌视觉演进</div>
+  <div class="title-date">2026年3月</div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="s2">
+  <div class="glow glow-1"></div>
+  <div class="accent-bar"></div>
+  <div class="slide-title">趋势一：渐变极简化</div>
+  <div class="section-label">核心特征</div>
+  <ul class="point-list">
+    <li>去繁从简：单色或双色渐变替代复杂纹理</li>
+    <li>字母变体：Garamond、Caslon 等古典衬线体回潮</li>
+    <li>灵活可变：Font Variable 技术实现单字重自适应</li>
+    <li>动态logo：随场景自动变色的响应式品牌</li>
+  </ul>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="s3">
+  <div class="glow glow-3"></div>
+  <div class="accent-bar magenta"></div>
+  <div class="slide-title">趋势二：前沿影像化</div>
+  <div class="section-label magenta">AI 驱动视觉革命</div>
+  <ul class="point-list magenta">
+    <li>AI生成图像：Midjourney、即梦主导品牌创意产出</li>
+    <li>3D深度质感：玻璃态、氧化铝、毛玻璃材质表现科技感</li>
+    <li>动态视觉：Lottie动画渗透UI/UX全场景</li>
+    <li>品牌视频化：静态logo向动态品牌系统演进</li>
+  </ul>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide" id="s4">
+  <div class="glow glow-1"></div>
+  <div class="accent-bar orange"></div>
+  <div class="slide-title">趋势三：怀旧与未来融合</div>
+  <div class="section-label orange">复古未来主义</div>
+  <ul class="point-list orange">
+    <li>80年代风格：孟菲斯图形、霓虹配色、故障艺术</li>
+    <li>千禧美学：Y2K、高饱和渐变、圆润气泡</li>
+    <li>中式未来：传统纹样 × 赛博光感 → 新中式美学</li>
+    <li>手工质感：刻蚀印章、活字印刷、笔触肌理</li>
+  </ul>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide" id="s5">
+  <div class="glow glow-2"></div>
+  <div class="accent-bar purple"></div>
+  <div class="slide-title">趋势四：色彩系统化</div>
+  <div class="section-label purple">品牌色彩策略</div>
+  <ul class="point-list purple">
+    <li>双主色模式：深色主品牌 + 亮色辅助系统</li>
+    <li>色彩可访问性：WCAG 2.2 AA 对比度强制合规</li>
+    <li>动态配色：数据驱动主题色自适应（Spotify式）</li>
+    <li>品牌色扩展：从2色到8色灵活梯度的系统化</li>
+  </ul>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide" id="s6">
+  <div class="glow glow-1"></div>
+  <div class="accent-bar green"></div>
+  <div class="slide-title">趋势五：跨媒介统一</div>
+  <div class="section-label green">全触点品牌体验</div>
+  <ul class="point-list green">
+    <li>Design Token：从设计工具到代码的语义化桥接</li>
+    <li>响应式品牌：广告牌 → App → 小程序 → 社交头像自适应</li>
+    <li>AI品牌一致性：品牌基因 → AI生成内容的规范约束</li>
+    <li>声音识别：品牌声纹系统（Spotify、Sonos标杆）</li>
+  </ul>
+</div>
+
+<!-- Slide 7 -->
+<div class="slide" id="s7">
+  <div class="glow glow-3"></div>
+  <div class="accent-bar yellow"></div>
+  <div class="slide-title">趋势六：字体排版进化</div>
+  <div class="section-label yellow">中文 Typography 前沿</div>
+  <ul class="point-list yellow">
+    <li>高可读性系统：字间距规范 + 标点压缩 + 行高1.5-1.8倍</li>
+    <li>中文可变字重：阿里妈妈数黑体、方正gidea变体</li>
+    <li>标题字粗细化：正文字体精细到标题字重翻倍制造层级</li>
+    <li>开源字体崛起：优语堂、思源宋体推动品牌定制化</li>
+  </ul>
+</div>
+
+<!-- Slide 8 -->
+<div class="slide" id="s8">
+  <div class="glow glow-2"></div>
+  <div class="accent-bar red"></div>
+  <div class="slide-title">趋势案例：标杆品牌</div>
+  <div class="section-label red">2025-2026 视觉升级代表</div>
+  <ul class="point-list red">
+    <li>Spotify：深绿 × 荧光绿动态主题色系统</li>
+    <li>Apple Intelligence：轻量玻璃拟态 + San Francisco Variable</li>
+    <li>Meta：渐变背景 × 低饱和纯白字体的极简AI美学</li>
+    <li>OpenAI：未来感字体 × 无限渐变光效 → 极客感</li>
+    <li>各行业：中文字体品牌化 + IP化成为核心竞争力</li>
+  </ul>
+</div>
+
+<!-- Slide 9 -->
+<div class="slide slide-cover" id="s9">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="title-main">品牌设计核心方向</div>
+  <div class="section-label" style="margin-top:3vw;">2025-2026 六大关键词</div>
+  <div class="kw-line"><span class="kw-highlight">极简化</span> · AI驱动 · 动态化 · 系统化 · 跨媒介 · 字体进化</div>
+  <div class="summary-text">品牌视觉正在从「静态标识」向「智能生命体」演进</div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="page-num" id="pageNum">1 / 9</div>
+
+<div class="nav">
+  <button onclick="prev()">←</button>
+  <button onclick="next()">→</button>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+
+function show(n) {
+  slides[current].classList.remove('active');
+  current = (n + total) % total;
+  slides[current].classList.add('active');
+  document.getElementById('progress').style.width = ((current + 1) / total * 100) + '%';
+  document.getElementById('pageNum').textContent = (current + 1) + ' / ' + total;
+}
+
+function next() { show(current + 1); }
+function prev() { show(current - 1); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') next();
+  if (e.key === 'ArrowLeft') prev();
+});
+
+document.addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+    next();
+  }
+});
+
+show(0);
+</script>
+</body>
+</html>

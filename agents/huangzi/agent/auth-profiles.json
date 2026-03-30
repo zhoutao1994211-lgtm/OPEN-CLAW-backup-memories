@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "profiles": {
+    "minimax-portal:default": {
+      "type": "oauth",
+      "provider": "minimax-portal",
+      "access": "sk-cp-ZwujyjKd-pOo6b9-N9fwdVgWouHOj39fK-VA-pur2QVcasjPjNbkez1mU4A2KzV7jxPNtJvl69hgMURSt7bRvFixx2ZCOYH7Ds-OTgfwEAnwO7PK2-XPRzw",
+      "refresh": "aGkLeMtbbtHVaRpM_gY1E2EiRB8sabPfMwsM8oggGWM=",
+      "expires": 1805676064652
+    }
+  },
+  "lastGood": {
+    "minimax-portal": "minimax-portal:default"
+  },
+  "usageStats": {
+    "minimax-portal:default": {
+      "errorCount": 0,
+      "lastUsed": 1774834888495,
+      "lastFailureAt": 1774205011050
+    }
+  }
+}

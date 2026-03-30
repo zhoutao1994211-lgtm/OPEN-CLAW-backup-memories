@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "description": "各 Agent 专用 MCP Server 配置 (MCP SDK 格式)",
+  "servers": {
+    "image-generation": {
+      "command": "python",
+      "args": ["-m", "image_gen_mcp_server"],
+      "cwd": "C:/Users/Administrator/.openclaw/mcp-servers/servers",
+      "description": "图像生成 MCP Server (给 huangzi)",
+      "tools": ["generate_image", "edit_image", "variations"]
+    },
+    "finance-data": {
+      "command": "python",
+      "args": ["-m", "finance_mcp_server"],
+      "cwd": "C:/Users/Administrator/.openclaw/mcp-servers/servers",
+      "description": "金融数据 MCP Server (给 mangseng)",
+      "tools": ["get_stock_price", "get_market_data", "get_news", "analyze", "get_recommendations"]
+    },
+    "travel-planning": {
+      "command": "python",
+      "args": ["-m", "travel_mcp_server"],
+      "cwd": "C:/Users/Administrator/.openclaw/mcp-servers/servers",
+      "description": "旅行规划 MCP Server (给 gulu)",
+      "tools": ["search_flights", "search_hotels", "get_weather", "create_itinerary", "list_destinations"]
+    },
+    "design-tools": {
+      "command": "python",
+      "args": ["-m", "design_mcp_server"],
+      "cwd": "C:/Users/Administrator/.openclaw/mcp-servers/servers",
+      "description": "设计工具 MCP Server (给 xueqiu)",
+      "tools": ["generate_ppt", "generate_report", "create_presentation", "create_content", "list_templates"]
+    },
+    "task-coordination": {
+      "command": "python",
+      "args": ["-m", "task_mcp_server"],
+      "cwd": "C:/Users/Administrator/.openclaw/mcp-servers/servers",
+      "description": "任务协调 MCP Server (给 timo)",
+      "tools": ["create_task", "update_task", "get_task_status", "list_tasks", "daily_summary", "notify"]
+    }
+  },
+  "agentMappings": {
+    "huangzi": ["image-generation"],
+    "mangseng": ["finance-data"],
+    "gulu": ["travel-planning"],
+    "xueqiu": ["design-tools"],
+    "timo": ["task-coordination"],
+    "jikesi": ["image-generation", "finance-data", "travel-planning", "design-tools", "task-coordination"],
+    "main": []
+  }
+}

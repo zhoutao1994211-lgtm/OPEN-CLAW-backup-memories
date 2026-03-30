@@ -1,0 +1,56 @@
+{
+  "relations": [
+    {
+      "id": "rel_zhou_owns_agent_main",
+      "from": "zhoU",
+      "to": "agent_main",
+      "type": "owns",
+      "strength": 1.0,
+      "valid_from": "2026-03-23"
+    },
+    {
+      "id": "rel_zhou_owns_agent_huangzi",
+      "from": "zhoU",
+      "to": "agent_huangzi",
+      "type": "owns",
+      "strength": 1.0,
+      "valid_from": "2026-03-23"
+    },
+    {
+      "id": "rel_zhou_uses_minimax_m2.7",
+      "from": "zhoU",
+      "to": "minimax_m2.7",
+      "type": "uses",
+      "strength": 1.0,
+      "valid_from": "2026-03-23"
+    },
+    {
+      "id": "rel_zhou_uses_memory_lancedb",
+      "from": "zhoU",
+      "to": "memory_lancedb_pro",
+      "type": "uses",
+      "strength": 1.0,
+      "valid_from": "2026-03-23"
+    },
+    {
+      "id": "rel_timo_manages_profile",
+      "from": "agent_timo",
+      "to": "zhoU",
+      "type": "manages_profile_for",
+      "strength": 0.9,
+      "valid_from": "2026-03-28"
+    },
+    {
+      "id": "rel_xueqiu_operates_group",
+      "from": "agent_xueqiu",
+      "to": "zhoU",
+      "type": "serves",
+      "strength": 0.8,
+      "valid_from": "2026-03-23"
+    }
+  ],
+  "meta": {
+    "version": "1.0",
+    "last_updated_at": "2026-03-28T01:53:00+08:00"
+  }
+}

@@ -1,0 +1,150 @@
+[
+  {
+    "type": "route",
+    "agentId": "main",
+    "match": {
+      "channel": "feishu",
+      "accountId": "cli_a94d859ad7f8dbc8",
+      "peer": {
+        "kind": "direct"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "huangzi",
+    "match": {
+      "channel": "feishu",
+      "accountId": "huangzi",
+      "peer": {
+        "kind": "direct"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "huangzi",
+    "match": {
+      "channel": "feishu",
+      "accountId": "huangzi",
+      "peer": {
+        "kind": "group",
+        "id": "oc_1336f3dc638298fb2dab356c5824db20"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "mangseng",
+    "match": {
+      "channel": "feishu",
+      "accountId": "mangseng",
+      "peer": {
+        "kind": "direct"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "mangseng",
+    "match": {
+      "channel": "feishu",
+      "accountId": "mangseng",
+      "peer": {
+        "kind": "group",
+        "id": "oc_1336f3dc638298fb2dab356c5824db20"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "jikesi",
+    "match": {
+      "channel": "feishu",
+      "accountId": "jikesi",
+      "peer": {
+        "kind": "direct"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "jikesi",
+    "match": {
+      "channel": "feishu",
+      "accountId": "jikesi",
+      "peer": {
+        "kind": "group",
+        "id": "oc_1336f3dc638298fb2dab356c5824db20"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "gulu",
+    "match": {
+      "channel": "feishu",
+      "accountId": "gulu",
+      "peer": {
+        "kind": "direct"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "gulu",
+    "match": {
+      "channel": "feishu",
+      "accountId": "gulu",
+      "peer": {
+        "kind": "group",
+        "id": "oc_1336f3dc638298fb2dab356c5824db20"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "xueqiu",
+    "match": {
+      "channel": "feishu",
+      "accountId": "xueqiu",
+      "peer": {
+        "kind": "direct"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "xueqiu",
+    "match": {
+      "channel": "feishu",
+      "accountId": "xueqiu",
+      "peer": {
+        "kind": "group",
+        "id": "oc_1336f3dc638298fb2dab356c5824db20"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "timo",
+    "match": {
+      "channel": "feishu",
+      "accountId": "timo",
+      "peer": {
+        "kind": "direct"
+      }
+    }
+  },
+  {
+    "type": "route",
+    "agentId": "timo",
+    "match": {
+      "channel": "feishu",
+      "peer": {
+        "kind": "group",
+        "id": "oc_1336f3dc638298fb2dab356c5824db20"
+      }
+    }
+  }
+]

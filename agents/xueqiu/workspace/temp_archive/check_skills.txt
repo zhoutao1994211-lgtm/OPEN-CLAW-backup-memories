@@ -1,0 +1,4 @@
+# Check if moark-image-gen skill exists
+ls ~/.openclaw/skills/ | grep -i moark
+# Or check agents skills
+ls ~/.agents/skills/ | grep -i moark

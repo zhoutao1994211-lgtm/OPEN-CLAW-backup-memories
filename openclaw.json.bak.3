@@ -1,0 +1,616 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.28",
+    "lastTouchedAt": "2026-03-29T09:38:13.516Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-29T09:15:28.745Z",
+    "lastRunVersion": "2026.3.28",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "update": {
+    "channel": "stable",
+    "auto": {
+      "enabled": true,
+      "stableDelayHours": 6,
+      "stableJitterHours": 12,
+      "betaCheckIntervalHours": 1
+    }
+  },
+  "auth": {
+    "profiles": {
+      "minimax-portal:default": {
+        "provider": "minimax-portal",
+        "mode": "oauth"
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "bigmodel": {
+        "api": "openai-completions",
+        "apiKey": "b326d28865ea4a49a9245fdc2475349c.TPrc3kIEEvtmNEwi",
+        "baseUrl": "https://open.bigmodel.cn/v1",
+        "models": [
+          {
+            "contextWindow": 128000,
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "glm-4v",
+            "input": [
+              "text",
+              "image"
+            ],
+            "maxTokens": 4096,
+            "name": "GLM-4V"
+          }
+        ]
+      },
+      "longcat": {
+        "api": "anthropic-messages",
+        "apiKey": "ak_2U57QX4jf3Sp4zo9IH8U23NO5jA48",
+        "baseUrl": "https://api.longcat.chat/v1",
+        "models": [
+          {
+            "contextWindow": 1000000,
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "LongCat-Flash-Thinking-2601",
+            "input": [
+              "text"
+            ],
+            "maxTokens": 32000,
+            "name": "LongCat Flash Thinking",
+            "reasoning": true
+          }
+        ]
+      },
+      "minimax-portal": {
+        "api": "anthropic-messages",
+        "apiKey": "sk-cp-ZwujyjKd-pOo6b9-N9fwdVgWouHOj39fK-VA-pur2QVcasjPjNbkez1mU4A2KzV7jxPNtJvl69hgMURSt7bRvFixx2ZCOYH7Ds-OTgfwEAnwO7PK2-XPRzw",
+        "baseUrl": "https://api.minimax.io/anthropic",
+        "models": [
+          {
+            "contextWindow": 1000000,
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "MiniMax-M2.7",
+            "input": [
+              "text"
+            ],
+            "maxTokens": 16384,
+            "name": "MiniMax M2.7",
+            "reasoning": true
+          },
+          {
+            "contextWindow": 200000,
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "MiniMax-M2.7",
+            "input": [
+              "text"
+            ],
+            "maxTokens": 8192,
+            "name": "MiniMax M27",
+            "reasoning": false
+          },
+          {
+            "contextWindow": 100000,
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "MiniMax-Vision",
+            "input": [
+              "text",
+              "image"
+            ],
+            "maxTokens": 4096,
+            "name": "MiniMax Vision"
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "fallbacks": [
+          "minimax-portal/MiniMax-M2.7",
+          "minimax-portal/MiniMax-Vision"
+        ],
+        "primary": "minimax-portal/MiniMax-M2.7"
+      },
+      "models": {
+        "longcat/LongCat-Flash-Thinking-2601": {
+          "alias": "longcat"
+        },
+        "minimax-portal/MiniMax-M2.5": {
+          "alias": "minimax-m2.5"
+        },
+        "minimax-portal/MiniMax-M2.5-Lightning": {
+          "alias": "minimax-m2.5-lightning"
+        },
+        "minimax-portal/MiniMax-M2.5-highspeed": {
+          "alias": "minimax-m2.5-highspeed"
+        },
+        "minimax-portal/MiniMax-M2.7": {
+      }
+    },
+    "workspace": "C:\\Users\\Administrator\\.openclaw\\workspace"
+  },
+  "list": [
+    {
+      "groupChat": {
+        "mentionPatterns": [
+      ]
+    },
+    "id": "main"
+  },
+  {
+    "agentDir": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\agent",
+    "groupChat": {
+      "mentionPatterns": [
+        "皇子",
+        "huangzi"
+      ]
+    },
+    "id": "huangzi",
+    "name": "huangzi",
+    "tools": {
+      "allow": [
+        "write",
+        "edit",
+        "browser",
+        "read",
+        "mcp"
+      ],
+      "deny": [
+        "nodes"
+      ]
+    },
+    "workspace": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace"
+  },
+  {
+    "agentDir": "C:\\Users\\Administrator\\.openclaw\\agents\\mangseng\\agent",
+    "groupChat": {
+      "mentionPatterns": [
+        "盲僧",
+        "mangseng"
+      ]
+    },
+    "id": "mangseng",
+    "name": "mangseng",
+    "tools": {
+      "allow": [
+        "write",
+        "edit",
+        "read",
+        "browser",
+        "mcp"
+      ],
+      "deny": [
+        "nodes"
+      ]
+    },
+    "workspace": "C:\\Users\\Administrator\\.openclaw\\agents\\mangseng\\workspace"
+  },
+  {
+    "agentDir": "C:\\Users\\Administrator\\.openclaw\\agents\\jikesi\\agent",
+    "groupChat": {
+      "mentionPatterns": [
+        "贾克斯",
+        "jikesi"
+      ]
+    },
+    "id": "jikesi",
+    "name": "jikesi",
+    "tools": {
+      "allow": [
+        "write",
+        "edit",
+        "read",
+        "mcp",
+        "exec"
+      ],
+      "deny": [
+        "nodes",
+        "browser"
+      ]
+    },
+    "workspace": "C:\\Users\\Administrator\\.openclaw\\agents\\jikesi\\workspace"
+  },
+  {
+    "agentDir": "C:\\Users\\Administrator\\.openclaw\\agents\\gulu\\agent",
+    "groupChat": {
+      "mentionPatterns": [
+        "咕噜",
+        "gulu"
+      ]
+    },
+    "id": "gulu",
+    "name": "gulu",
+    "subagents": {
+      "allowAgents": [
+        "huangzi"
+      ]
+    },
+    "tools": {
+      "allow": [
+        "read",
+        "write",
+        "edit",
+        "browser",
+        "mcp"
+      ],
+      "deny": [
+        "nodes"
+      ]
+    },
+    "workspace": "C:\\Users\\Administrator\\.openclaw\\agents\\gulu\\workspace"
+  },
+  {
+    "agentDir": "C:\\Users\\Administrator\\.openclaw\\agents\\xueqiu\\agent",
+    "groupChat": {
+      "mentionPatterns": [
+        "雪球",
+        "xueqiu"
+      ]
+    },
+    "id": "xueqiu",
+    "name": "xueqiu",
+    "subagents": {
+      "allowAgents": [
+        "huangzi"
+      ]
+    },
+    "tools": {
+      "allow": [
+        "write",
+        "edit",
+        "browser",
+        "read",
+        "mcp"
+      ],
+      "deny": [
+        "nodes"
+      ]
+    },
+    "workspace": "C:\\Users\\Administrator\\.openclaw\\agents\\xueqiu\\workspace"
+  },
+  {
+    "agentDir": "C:\\Users\\Administrator\\.openclaw\\agents\\timo\\agent",
+    "groupChat": {
+      "mentionPatterns": [
+    ]
+  },
+  "id": "timo",
+  "name": "timo",
+  "subagents": {
+    "allowAgents": [
+      "huangzi",
+      "gulu",
+      "xueqiu",
+      "jikesi",
+      "mangseng"
+    ]
+  },
+  "tools": {
+    "allow": [
+      "write",
+      "edit",
+      "read",
+      "mcp",
+      "browser",
+      "exec",
+      "sessions",
+      "sessions_send"
+    ],
+    "deny": [
+      "nodes"
+    ]
+  },
+  "workspace": "C:\\Users\\Administrator\\.openclaw\\agents\\timo\\workspace"
+  }
+  ]
+  },
+  "tools": {
+    "profile": "coding",
+    "media": {
+      "models": [
+        {
+          "provider": "bigmodel",
+          "model": "glm-4v",
+          "capabilities": [
+            "image"
+          ]
+        }
+      ]
+    },
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "main",
+        "huangzi",
+        "mangseng",
+        "jikesi",
+        "gulu",
+        "xueqiu",
+        "timo"
+      ]
+    },
+    "elevated": {
+      "enabled": true,
+      "allowFrom": {
+        "*": [
+          "ou_7b2b35e481844cbd7145e65cf2f5316b"
+        ]
+      }
+    }
+  },
+  "bindings": [
+    {
+      "type": "route",
+      "agentId": "huangzi",
+      "match": {
+        "channel": "feishu",
+        "accountId": "huangzi"
+      }
+    },
+    {
+      "type": "route",
+      "agentId": "mangseng",
+      "match": {
+        "channel": "feishu",
+        "accountId": "mangseng"
+      }
+    },
+    {
+      "type": "route",
+      "agentId": "jikesi",
+      "match": {
+        "channel": "feishu",
+        "accountId": "jikesi"
+      }
+    },
+    {
+      "type": "route",
+      "agentId": "gulu",
+      "match": {
+        "channel": "feishu",
+        "accountId": "gulu"
+      }
+    },
+    {
+      "type": "route",
+      "agentId": "xueqiu",
+      "match": {
+        "channel": "feishu",
+        "accountId": "xueqiu"
+      }
+    },
+    {
+      "type": "route",
+      "agentId": "main",
+      "match": {
+        "channel": "feishu",
+        "accountId": "cli_a94d859ad7f8dbc8"
+      }
+    },
+    {
+      "type": "route",
+      "agentId": "timo",
+      "match": {
+        "channel": "feishu",
+        "accountId": "timo"
+      }
+    }
+  ],
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "accounts": {
+        "main": {
+          "appId": "cli_a94d859ad7f8dbc8",
+          "appSecret": "MM7U2AosUt1nLaXYXV9ecbTSK0JIj5yb",
+          "name": "OpenClaw Main",
+          "groupAllowFrom": [
+            "oc_1336f3dc638298fb2dab356c5824db20"
+          ],
+          "groupPolicy": "allowlist"
+        },
+        "timo": {
+          "appId": "cli_a935822fe5f85cef",
+          "appSecret": "B3smIHBOSNFji4E1Hs15JdLBUFgsfqJZ",
+          "name": "提莫",
+          "groupAllowFrom": [
+            "oc_1336f3dc638298fb2dab356c5824db20"
+          ],
+          "groupPolicy": "allowlist"
+        },
+        "jikesi": {
+          "appId": "cli_a935f73facb89cc4",
+          "appSecret": "m8Vw8v77o5A0vmouyEZZtgkle56LvhUy",
+          "name": "贾克斯",
+          "groupAllowFrom": [
+            "oc_1336f3dc638298fb2dab356c5824db20"
+          ],
+          "groupPolicy": "allowlist"
+        },
+        "xueqiu": {
+          "appId": "cli_a935f0d21238dcbd",
+          "appSecret": "6Wtae6ZHcTU9MSM2uH2nsew0q7PPc7kw",
+          "name": "雪球",
+          "groupAllowFrom": [
+            "oc_1336f3dc638298fb2dab356c5824db20"
+          ],
+          "groupPolicy": "allowlist"
+        },
+        "gulu": {
+          "appId": "cli_a935f32ad9b8dccc",
+          "appSecret": "hE4kjzBGeNwW8mjk2Tv8Df8FZOxrkA7d",
+          "name": "咕噜",
+          "groupAllowFrom": [
+            "oc_1336f3dc638298fb2dab356c5824db20"
+          ],
+          "groupPolicy": "allowlist"
+        },
+        "huangzi": {
+          "appId": "cli_a935c31997785ccb",
+          "appSecret": "eNZ0Say2Z90hNpBWtGEfoHcbU8mHwCPa",
+          "name": "皇子",
+          "groupAllowFrom": [
+            "oc_1336f3dc638298fb2dab356c5824db20"
+          ],
+          "groupPolicy": "allowlist"
+        },
+        "mangseng": {
+          "appId": "cli_a935f54758785cc8",
+          "appSecret": "GNnmAWYg906weJOjxPgLuhCXNyX0wFfg",
+          "name": "盲僧",
+          "groupAllowFrom": [
+            "oc_1336f3dc638298fb2dab356c5824db20"
+          ],
+          "groupPolicy": "allowlist"
+        },
+        "default": {
+          "dmPolicy": "pairing",
+          "groupAllowFrom": [
+            "oc_1336f3dc638298fb2dab356c5824db20"
+          ],
+          "webhookPath": "/feishu/events",
+          "groupPolicy": "allowlist"
+        }
+      },
+      "groups": {
+        "oc_1336f3dc638298fb2dab356c5824db20": {
+          "requireMention": true
+        }
+      },
+      "domain": "feishu",
+      "connectionMode": "websocket",
+      "webhookPath": "/feishu/events",
+      "dmPolicy": "pairing",
+      "groupAllowFrom": [
+        "oc_1336f3dc638298fb2dab356c5824db20"
+      ],
+      "groupPolicy": "allowlist",
+      "reactionNotifications": "own",
+      "typingIndicator": true,
+      "resolveSenderNames": true
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "69bcb31f8ef398a2fce59ba06af74b8bac1999e54c984bc8"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": []
+    }
+  },
+  "mcp": {
+    "servers": {
+      "image-gen": {
+        "command": "python",
+        "args": [
+          "-m",
+          "image_gen_mcp_server"
+        ],
+        "cwd": "C:/Users/Administrator/.openclaw/mcp-servers/servers"
+      },
+      "finance-data": {
+        "command": "python",
+        "args": [
+          "-m",
+          "finance_mcp_server"
+        ],
+        "cwd": "C:/Users/Administrator/.openclaw/mcp-servers/servers"
+      },
+      "travel-planning": {
+        "command": "python",
+        "args": [
+          "-m",
+          "travel_mcp_server"
+        ],
+        "cwd": "C:/Users/Administrator/.openclaw/mcp-servers/servers"
+      },
+      "design-tools": {
+        "command": "python",
+        "args": [
+          "-m",
+          "design_mcp_server"
+        ],
+        "cwd": "C:/Users/Administrator/.openclaw/mcp-servers/servers"
+      },
+      "task-coordination": {
+        "command": "python",
+        "args": [
+          "-m",
+          "task_mcp_server"
+        ],
+        "cwd": "C:/Users/Administrator/.openclaw/mcp-servers/servers"
+      }
+    }
+  },
+  "skills": {
+    "entries": {
+      "goplaces": {
+        "apiKey": "NO"
+      }
+    }
+  },
+  "plugins": {
+    "allow": [
+      "feishu",
+      "minimax",
+      "acpx"
+    ],
+    "slots": {},
+    "entries": {
+      "feishu": {
+        "enabled": true,
+        "config": {}
+      },
+      "minimax": {
+        "enabled": true,
+        "config": {}
+      }
+    }
+  }
+}

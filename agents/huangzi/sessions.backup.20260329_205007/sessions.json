@@ -1,0 +1,2550 @@
+{
+  "agent:huangzi:feishu:group:oc_1336f3dc638298fb2dab356c5824db20": {
+    "sessionId": "b8e01ee6-ae56-4ad8-8c46-b09825e39fea",
+    "updatedAt": 1774786434218,
+    "systemSent": true,
+    "abortedLastRun": false,
+    "authProfileOverride": "minimax-portal:default",
+    "authProfileOverrideSource": "auto",
+    "authProfileOverrideCompactionCount": 0,
+    "displayName": "feishu:g-oc_1336f3dc638298fb2dab356c5824db20",
+    "chatType": "group",
+    "channel": "feishu",
+    "groupId": "ou_89dbd6700a49a1a703282517c2d595ef",
+    "subject": "oc_1336f3dc638298fb2dab356c5824db20",
+    "deliveryContext": {
+      "channel": "feishu",
+      "to": "chat:oc_1336f3dc638298fb2dab356c5824db20",
+      "accountId": "huangzi"
+    },
+    "lastChannel": "feishu",
+    "lastTo": "chat:oc_1336f3dc638298fb2dab356c5824db20",
+    "lastAccountId": "huangzi",
+    "origin": {
+      "label": "oc_1336f3dc638298fb2dab356c5824db20",
+      "provider": "feishu",
+      "surface": "feishu",
+      "chatType": "group",
+      "from": "feishu:ou_89dbd6700a49a1a703282517c2d595ef",
+      "to": "chat:oc_1336f3dc638298fb2dab356c5824db20",
+      "accountId": "huangzi"
+    },
+    "sessionFile": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\sessions\\b8e01ee6-ae56-4ad8-8c46-b09825e39fea.jsonl",
+    "compactionCount": 0,
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nWhen a skill file references a relative path, resolve it against the skill directory (parent of SKILL.md / dirname of the path) and use that absolute path in tool commands.\n\n<available_skills>\n  <skill>\n    <name>feishu-doc</name>\n    <description>Feishu document read/write operations. Activate when user mentions Feishu docs, cloud docs, or docx links.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-drive</name>\n    <description>Feishu cloud storage file management. Activate when user mentions cloud space, folders, drive.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-perm</name>\n    <description>Feishu permission management for documents and files. Activate when user mentions sharing, permissions, collaborators.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-wiki</name>\n    <description>Feishu knowledge base navigation. Activate when user mentions knowledge base, wiki, or wiki links.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:&quot;acp&quot;), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gh-issues</name>\n    <description>Fetch GitHub issues, spawn sub-agents to implement fixes and open PRs, then monitor and address PR review comments. Usage: /gh-issues [owner/repo] [--label bug] [--limit 5] [--milestone v1.0] [--assignee @me] [--fork user/repo] [--watch] [--interval 5] [--reviews-only] [--cron] [--dry-run] [--model glm-5] [--notify-channel -1002381931352]</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>healthcheck</name>\n    <description>Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>node-connect</name>\n    <description>Diagnose OpenClaw node connection and pairing failures for Android, iOS, and macOS companion apps. Use when QR/setup code/manual connect fails, local Wi-Fi works but VPS/tailnet does not, or errors mention pairing required, unauthorized, bootstrap token invalid or expired, gateway.bind, gateway.remote.url, Tailscale, or plugins.entries.device-pair.config.publicUrl.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>obsidian</name>\n    <description>Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.</description>\n    <location>~/.openclaw\\skills\\obsidian-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create, edit, improve, or audit AgentSkills. Use when creating a new skill from scratch or when asked to improve, review, audit, tidy up, or clean up an existing skill or SKILL.md file. Also use when editing or restructuring a skill directory (moving files to references/ or scripts/, removing stale content, validating against the AgentSkills spec). Triggers on phrases like &quot;create a skill&quot;, &quot;author a skill&quot;, &quot;tidy up a skill&quot;, &quot;improve this skill&quot;, &quot;review the skill&quot;, &quot;clean up the skill&quot;, &quot;audit the skill&quot;.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>humanizer-zh</name>\n    <description>去除文本中的 AI 生成痕迹。适用于编辑或审阅文本，使其听起来更自然、更像人类书写。\n基于维基百科的&quot;AI 写作特征&quot;综合指南。检测并修复以下模式：夸大的象征意义、\n宣传性语言、以 -ing 结尾的肤浅分析、模糊的归因、破折号过度使用、三段式法则、\nAI 词汇、否定式排比、过多的连接性短语。\n</description>\n    <location>~/.openclaw\\skills\\AI-text-humanizer\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Min2.7</name>\n    <description>切换到 MiniMax-M2.7 模式。用户输入 /2.7 时触发。</description>\n    <location>~/.openclaw\\skills\\Min2.7\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>agent-browser</name>\n    <description>Headless browser automation CLI optimized for AI agents with accessibility tree snapshots and ref-based element selection</description>\n    <location>~/.openclaw\\skills\\agent-browser-clawdbot-0.1.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>self-improvement</name>\n    <description>Captures learnings, errors, and corrections to enable continuous improvement. Use when: (1) A command or operation fails unexpectedly, (2) User corrects Claude (&apos;No, that&apos;s wrong...&apos;, &apos;Actually...&apos;), (3) User requests a capability that doesn&apos;t exist, (4) An external API or tool fails, (5) Claude realizes its knowledge is outdated or incorrect, (6) A better approach is discovered for a recurring task. Also review learnings before major tasks.</description>\n    <location>~/.openclaw\\skills\\self-improving-agent-3.0.5\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>automation-workflows</name>\n    <description>Design and implement automation workflows to save time and scale operations as a solopreneur. Use when identifying repetitive tasks to automate, building workflows across tools, setting up triggers and actions, or optimizing existing automations. Covers automation opportunity identification, workflow design, tool selection (Zapier, Make, n8n), testing, and maintenance. Trigger on &quot;automate&quot;, &quot;automation&quot;, &quot;workflow automation&quot;, &quot;save time&quot;, &quot;reduce manual work&quot;, &quot;automate my business&quot;, &quot;no-code automation&quot;.</description>\n    <location>~/.openclaw\\skills\\automation-workflows-0.1.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>calendar</name>\n    <description>Calendar management and scheduling. Create events, manage meetings, and sync across calendar providers.</description>\n    <location>~/.openclaw\\skills\\calendar-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>content-marketing</name>\n    <description>Help users build content marketing strategies. Use when someone is starting a blog, building SEO, creating thought leadership content, or deciding on content formats and distribution channels.</description>\n    <location>~/.openclaw\\skills\\content-marketing\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>cover-image</name>\n    <description>Generate article cover images with 5 dimensions (type, palette, rendering, text, mood). Supports cinematic (2.35:1), widescreen (16:9), and square (1:1) aspects. Use when user asks to &apos;generate cover image&apos;, &apos;create article cover&apos;, or &apos;make cover&apos;.</description>\n    <location>~/.openclaw\\skills\\cover_gen\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coze-web-search</name>\n    <description>Search the web using coze-coding-dev-sdk. Supports web search, image search, AI summaries, time filters, and site restrictions.</description>\n    <location>~/.openclaw\\skills\\coze_search\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Excel / XLSX</name>\n    <description>Create, inspect, and edit Microsoft Excel workbooks and XLSX files with reliable formulas, dates, types, formatting, recalculation, and template preservation. Use when (1) the task is about Excel, `.xlsx`, `.xlsm`, `.xls`, `.csv`, or `.tsv`; (2) formulas, formatting, workbook structure, or compatibility matter; (3) the file must stay reliable after edits.</description>\n    <location>~/.openclaw\\skills\\excel-xlsx-1.0.2\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>find-skills</name>\n    <description>Helps users discover and install agent skills when they ask questions like &quot;how do I do X&quot;, &quot;find a skill for X&quot;, &quot;is there a skill that can...&quot;, or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.</description>\n    <location>~/.openclaw\\skills\\find-skills-0.1.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>newsletter</name>\n    <description>Plan and grow an email newsletter. Use when the user says &quot;newsletter strategy&quot;, &quot;grow my newsletter&quot;, &quot;newsletter content&quot;, &quot;email newsletter&quot;, &quot;subscriber growth&quot;, &quot;newsletter monetization&quot;, &quot;Substack strategy&quot;, &quot;Beehiiv&quot;, or asks about building, growing, or monetizing a newsletter.</description>\n    <location>~/.openclaw\\skills\\newsletter\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openclaw-auto-updater</name>\n    <description>Schedule automatic OpenClaw and skill updates with reliable cron templates, timezone-safe scheduling, and clear summary outputs. Use for hands-off maintenance, scheduled upgrades, and concise update reports.</description>\n    <location>~/.openclaw\\skills\\openclaw-auto-updater-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>multi-search-engine</name>\n    <description>Multi search engine integration with 17 engines (8 CN + 9 Global). Supports advanced search operators, time filters, site search, privacy engines, and WolframAlpha knowledge queries. No API keys required.</description>\n    <location>~/.openclaw\\skills\\openclaw-multi-search-engine-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tavily-search</name>\n    <description>Web search via Tavily API (alternative to Brave). Use when the user asks to search the web / look up sources / find links and Brave web_search is unavailable or undesired. Returns a small set of relevant results (title, url, snippet) and can optionally include short answer summaries.</description>\n    <location>~/.openclaw\\skills\\openclaw-tavily-search-0.1.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Powerpoint / PPTX</name>\n    <description>Create, inspect, and edit Microsoft PowerPoint presentations and PPTX decks with reliable layouts, templates, placeholders, notes, charts, and visual QA. Use when (1) the task is about PowerPoint or `.pptx`; (2) layouts, placeholders, notes, charts, comments, or template fidelity matter; (3) the deck must render cleanly after edits.</description>\n    <location>~/.openclaw\\skills\\powerpoint-pptx-1.0.1\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>ppt-generator</name>\n    <description>将用户讲稿一键生成乔布斯风极简科技感竖屏HTML演示稿。当用户需要生成PPT、演示文稿、Slides、幻灯片，或要求科技风/极简风/乔布斯风格的演示时触发此技能。输出为单个可直接运行的HTML文件。</description>\n    <location>~/.openclaw\\skills\\ppt-generator-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Self-Improving + Proactive Agent</name>\n    <description>Self-reflection + Self-criticism + Self-learning + Self-organizing memory. Agent evaluates its own work, catches mistakes, and improves permanently. Use when (1) a command, tool, API, or operation fails; (2) the user corrects you or rejects your work; (3) you realize your knowledge is outdated or incorrect; (4) you discover a better approach; (5) the user explicitly installs or references the skill for the current task.</description>\n    <location>~/.openclaw\\skills\\self-improving-1.2.16\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-vetter</name>\n    <description>Security-first skill vetting for AI agents. Use before installing any skill from ClawdHub, GitHub, or other sources. Checks for red flags, permission scope, and suspicious patterns.</description>\n    <location>~/.openclaw\\skills\\skill-vetter-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>status</name>\n    <description>显示所有项目的当前状态、进度和路径。输入 /status 触发。</description>\n    <location>~/.openclaw\\skills\\status\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>frontend-design</name>\n    <description>Expert frontend design guidelines for creating beautiful, modern UIs. Use when building landing pages, dashboards, or any user interface.</description>\n    <location>~/.openclaw\\skills\\superdesign-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-transcript-downloader</name>\n    <description>Download videos, audio, subtitles, and clean paragraph-style transcripts from YouTube and any other yt-dlp supported site. Use when asked to “download this video”, “save this clip”, “rip audio”, “get subtitles”, “get transcript”, or to troubleshoot yt-dlp/ffmpeg and formats/playlists.</description>\n    <location>~/.openclaw\\skills\\video-transcript-downloader-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>xhs-content-creator</name>\n    <description>Generate Xiaohongshu (小红书/RED) content optimized for the platform&apos;s CES algorithm. Use when: (1) creating xiaohongshu/小红书 posts, (2) writing Chinese social media content for RED, (3) generating content with xiaohongshu SEO optimization, (4) planning xiaohongshu content calendars. Supports diary-style, tutorial, review, and list formats with proper AI content labeling.</description>\n    <location>~/.openclaw\\skills\\xhs-content-creator-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>xiaohongshu-crawler</name>\n    <description>小红书内容爬取工具，支持搜索笔记（需要登录）、获取笔记详情、用户信息、热门笔记等公开内容爬取功能。</description>\n    <location>~/.openclaw\\skills\\xiaohongshu-crawler-1.0.1\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>xiaohongshu-publish</name>\n    <description>小红书长文发布。用于在网页版小红书创作服务平台发布长文笔记。当用户说&quot;发小红书&quot;、&quot;发小红书长文&quot;、&quot;写一篇小红书&quot;时使用此技能。</description>\n    <location>~/.openclaw\\skills\\xiaohongshu-publish-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>cold-email</name>\n    <description>Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Covers subject lines, opening lines, body copy, CTAs, personalization, and multi-touch follow-up sequences.</description>\n    <location>~/.agents\\skills\\copywriting\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>deep-research</name>\n    <description>Conducts enterprise-grade research with multi-source synthesis, citation tracking, and verification. Produces citation-backed reports through a structured pipeline with source credibility scoring. Triggers on &quot;deep research&quot;, &quot;comprehensive analysis&quot;, &quot;research report&quot;, &quot;compare X vs Y&quot;, &quot;analyze trends&quot;, or &quot;state of the art&quot;. Not for simple lookups, debugging, or questions answerable with 1-2 searches.</description>\n    <location>~/.agents\\skills\\deep-research\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>documentation-writer</name>\n    <description>Diátaxis Documentation Expert. An expert technical writer specializing in creating high-quality software documentation, guided by the principles and structure of the Diátaxis technical documentation authoring framework.</description>\n    <location>~/.agents\\skills\\documentation-writer\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-bot-builder</name>\n    <description>Build and configure Feishu (Lark) bots with OpenClaw. Use when user wants to create a new Feishu bot, add a new Feishu app/channel, configure multi-account Feishu support, or set up Feishu bot capabilities. Triggers on phrases like &quot;create feishu bot&quot;, &quot;add feishu channel&quot;, &quot;new feishu app&quot;, &quot;configure feishu account&quot;.</description>\n    <location>~/.agents\\skills\\feishu-bot-builder\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>jimeng-api-image-gen</name>\n    <description>(project - Skill) Generate AI images using Volcengine Jimeng API 4.0. Use when users request image generation from text prompts, image-to-image editing, or batch image creation. Triggers include &quot;generate image&quot;, &quot;create picture&quot;, &quot;AI image&quot;, &quot;Jimeng&quot;, &quot;Seedream&quot;, or any request involving AI-powered image creation from descriptions.</description>\n    <location>~/.agents\\skills\\jimeng-api-image-gen\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>personal-productivity</name>\n    <description>Help users manage their time and tasks more effectively. Use when someone is overwhelmed with work, struggling with focus, trying to balance multiple responsibilities, or asking how to get more done.</description>\n    <location>~/.agents\\skills\\personal-productivity\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>web-scraping</name>\n    <description>Web scraping with anti-bot bypass, content extraction, undocumented APIs and poison pill detection. Use when extracting content from websites, handling paywalls, implementing scraping cascades or processing social media. Covers requests, trafilatura, Playwright with stealth mode, yt-dlp and instaloader patterns.</description>\n    <location>~/.agents\\skills\\web-scraping\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>writing-skills</name>\n    <description>Use when creating new skills, editing existing skills, or verifying skills work before deployment</description>\n    <location>~/.agents\\skills\\writing-skills\\SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "feishu-doc"
+        },
+        {
+          "name": "feishu-drive"
+        },
+        {
+          "name": "feishu-perm"
+        },
+        {
+          "name": "feishu-wiki"
+        },
+        {
+          "name": "coding-agent",
+          "requiredEnv": []
+        },
+        {
+          "name": "gh-issues",
+          "primaryEnv": "GH_TOKEN",
+          "requiredEnv": []
+        },
+        {
+          "name": "github",
+          "requiredEnv": []
+        },
+        {
+          "name": "healthcheck"
+        },
+        {
+          "name": "node-connect"
+        },
+        {
+          "name": "obsidian"
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "weather",
+          "requiredEnv": []
+        },
+        {
+          "name": "humanizer-zh"
+        },
+        {
+          "name": "Min2.7"
+        },
+        {
+          "name": "agent-browser"
+        },
+        {
+          "name": "self-improvement"
+        },
+        {
+          "name": "automation-workflows"
+        },
+        {
+          "name": "calendar"
+        },
+        {
+          "name": "content-marketing"
+        },
+        {
+          "name": "cover-image"
+        },
+        {
+          "name": "coze-web-search",
+          "requiredEnv": []
+        },
+        {
+          "name": "Excel / XLSX"
+        },
+        {
+          "name": "find-skills"
+        },
+        {
+          "name": "newsletter"
+        },
+        {
+          "name": "openclaw-auto-updater"
+        },
+        {
+          "name": "multi-search-engine"
+        },
+        {
+          "name": "tavily-search"
+        },
+        {
+          "name": "polymarket",
+          "requiredEnv": []
+        },
+        {
+          "name": "Powerpoint / PPTX"
+        },
+        {
+          "name": "ppt-generator"
+        },
+        {
+          "name": "Self-Improving + Proactive Agent"
+        },
+        {
+          "name": "skill-vetter"
+        },
+        {
+          "name": "status"
+        },
+        {
+          "name": "frontend-design"
+        },
+        {
+          "name": "video-transcript-downloader"
+        },
+        {
+          "name": "xhs-content-creator"
+        },
+        {
+          "name": "xiaohongshu-crawler"
+        },
+        {
+          "name": "xiaohongshu-publish"
+        },
+        {
+          "name": "cold-email"
+        },
+        {
+          "name": "deep-research"
+        },
+        {
+          "name": "documentation-writer"
+        },
+        {
+          "name": "feishu-bot-builder"
+        },
+        {
+          "name": "jimeng-api-image-gen"
+        },
+        {
+          "name": "personal-productivity"
+        },
+        {
+          "name": "web-scraping"
+        },
+        {
+          "name": "writing-skills"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "feishu-doc",
+          "description": "Feishu document read/write operations. Activate when user mentions Feishu docs, cloud docs, or docx links.\n",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc\\SKILL.md",
+            "source": "openclaw-extra",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "feishu-drive",
+          "description": "Feishu cloud storage file management. Activate when user mentions cloud space, folders, drive.\n",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive\\SKILL.md",
+            "source": "openclaw-extra",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "feishu-perm",
+          "description": "Feishu permission management for documents and files. Activate when user mentions sharing, permissions, collaborators.\n",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm\\SKILL.md",
+            "source": "openclaw-extra",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "feishu-wiki",
+          "description": "Feishu knowledge base navigation. Activate when user mentions knowledge base, wiki, or wiki links.\n",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki\\SKILL.md",
+            "source": "openclaw-extra",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "coding-agent",
+          "description": "Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "gh-issues",
+          "description": "Fetch GitHub issues, spawn sub-agents to implement fixes and open PRs, then monitor and address PR review comments. Usage: /gh-issues [owner/repo] [--label bug] [--limit 5] [--milestone v1.0] [--assignee @me] [--fork user/repo] [--watch] [--interval 5] [--reviews-only] [--cron] [--dry-run] [--model glm-5] [--notify-channel -1002381931352]",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "github",
+          "description": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "healthcheck",
+          "description": "Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "node-connect",
+          "description": "Diagnose OpenClaw node connection and pairing failures for Android, iOS, and macOS companion apps. Use when QR/setup code/manual connect fails, local Wi-Fi works but VPS/tailnet does not, or errors mention pairing required, unauthorized, bootstrap token invalid or expired, gateway.bind, gateway.remote.url, Tailscale, or plugins.entries.device-pair.config.publicUrl.",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "obsidian",
+          "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\obsidian-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\obsidian-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\obsidian-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\obsidian-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create, edit, improve, or audit AgentSkills. Use when creating a new skill from scratch or when asked to improve, review, audit, tidy up, or clean up an existing skill or SKILL.md file. Also use when editing or restructuring a skill directory (moving files to references/ or scripts/, removing stale content, validating against the AgentSkills spec). Triggers on phrases like \"create a skill\", \"author a skill\", \"tidy up a skill\", \"improve this skill\", \"review the skill\", \"clean up the skill\", \"audit the skill\".",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "humanizer-zh",
+          "description": "去除文本中的 AI 生成痕迹。适用于编辑或审阅文本，使其听起来更自然、更像人类书写。\n基于维基百科的\"AI 写作特征\"综合指南。检测并修复以下模式：夸大的象征意义、\n宣传性语言、以 -ing 结尾的肤浅分析、模糊的归因、破折号过度使用、三段式法则、\nAI 词汇、否定式排比、过多的连接性短语。\n",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\AI-text-humanizer\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\AI-text-humanizer",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\AI-text-humanizer\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\AI-text-humanizer"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "Min2.7",
+          "description": "切换到 MiniMax-M2.7 模式。用户输入 /2.7 时触发。",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\Min2.7\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\Min2.7",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\Min2.7\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\Min2.7"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "agent-browser",
+          "description": "Headless browser automation CLI optimized for AI agents with accessibility tree snapshots and ref-based element selection",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\agent-browser-clawdbot-0.1.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\agent-browser-clawdbot-0.1.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\agent-browser-clawdbot-0.1.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\agent-browser-clawdbot-0.1.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "self-improvement",
+          "description": "Captures learnings, errors, and corrections to enable continuous improvement. Use when: (1) A command or operation fails unexpectedly, (2) User corrects Claude ('No, that's wrong...', 'Actually...'), (3) User requests a capability that doesn't exist, (4) An external API or tool fails, (5) Claude realizes its knowledge is outdated or incorrect, (6) A better approach is discovered for a recurring task. Also review learnings before major tasks.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-agent-3.0.5\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-agent-3.0.5",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-agent-3.0.5\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-agent-3.0.5"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "automation-workflows",
+          "description": "Design and implement automation workflows to save time and scale operations as a solopreneur. Use when identifying repetitive tasks to automate, building workflows across tools, setting up triggers and actions, or optimizing existing automations. Covers automation opportunity identification, workflow design, tool selection (Zapier, Make, n8n), testing, and maintenance. Trigger on \"automate\", \"automation\", \"workflow automation\", \"save time\", \"reduce manual work\", \"automate my business\", \"no-code automation\".",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\automation-workflows-0.1.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\automation-workflows-0.1.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\automation-workflows-0.1.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\automation-workflows-0.1.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "calendar",
+          "description": "Calendar management and scheduling. Create events, manage meetings, and sync across calendar providers.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\calendar-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\calendar-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\calendar-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\calendar-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "content-marketing",
+          "description": "Help users build content marketing strategies. Use when someone is starting a blog, building SEO, creating thought leadership content, or deciding on content formats and distribution channels.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\content-marketing\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\content-marketing",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\content-marketing\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\content-marketing"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "cover-image",
+          "description": "Generate article cover images with 5 dimensions (type, palette, rendering, text, mood). Supports cinematic (2.35:1), widescreen (16:9), and square (1:1) aspects. Use when user asks to 'generate cover image', 'create article cover', or 'make cover'.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\cover_gen\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\cover_gen",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\cover_gen\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\cover_gen"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "coze-web-search",
+          "description": "Search the web using coze-coding-dev-sdk. Supports web search, image search, AI summaries, time filters, and site restrictions.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\coze_search\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\coze_search",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\coze_search\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\coze_search"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "Excel / XLSX",
+          "description": "Create, inspect, and edit Microsoft Excel workbooks and XLSX files with reliable formulas, dates, types, formatting, recalculation, and template preservation. Use when (1) the task is about Excel, `.xlsx`, `.xlsm`, `.xls`, `.csv`, or `.tsv`; (2) formulas, formatting, workbook structure, or compatibility matter; (3) the file must stay reliable after edits.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\excel-xlsx-1.0.2\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\excel-xlsx-1.0.2",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\excel-xlsx-1.0.2\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\excel-xlsx-1.0.2"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "find-skills",
+          "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\find-skills-0.1.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\find-skills-0.1.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\find-skills-0.1.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\find-skills-0.1.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "newsletter",
+          "description": "Plan and grow an email newsletter. Use when the user says \"newsletter strategy\", \"grow my newsletter\", \"newsletter content\", \"email newsletter\", \"subscriber growth\", \"newsletter monetization\", \"Substack strategy\", \"Beehiiv\", or asks about building, growing, or monetizing a newsletter.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\newsletter\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\newsletter",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\newsletter\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\newsletter"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "openclaw-auto-updater",
+          "description": "Schedule automatic OpenClaw and skill updates with reliable cron templates, timezone-safe scheduling, and clear summary outputs. Use for hands-off maintenance, scheduled upgrades, and concise update reports.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-auto-updater-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-auto-updater-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-auto-updater-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-auto-updater-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "multi-search-engine",
+          "description": "Multi search engine integration with 17 engines (8 CN + 9 Global). Supports advanced search operators, time filters, site search, privacy engines, and WolframAlpha knowledge queries. No API keys required.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-multi-search-engine-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-multi-search-engine-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-multi-search-engine-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-multi-search-engine-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "tavily-search",
+          "description": "Web search via Tavily API (alternative to Brave). Use when the user asks to search the web / look up sources / find links and Brave web_search is unavailable or undesired. Returns a small set of relevant results (title, url, snippet) and can optionally include short answer summaries.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-tavily-search-0.1.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-tavily-search-0.1.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-tavily-search-0.1.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-tavily-search-0.1.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "Powerpoint / PPTX",
+          "description": "Create, inspect, and edit Microsoft PowerPoint presentations and PPTX decks with reliable layouts, templates, placeholders, notes, charts, and visual QA. Use when (1) the task is about PowerPoint or `.pptx`; (2) layouts, placeholders, notes, charts, comments, or template fidelity matter; (3) the deck must render cleanly after edits.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\powerpoint-pptx-1.0.1\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\powerpoint-pptx-1.0.1",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\powerpoint-pptx-1.0.1\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\powerpoint-pptx-1.0.1"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "ppt-generator",
+          "description": "将用户讲稿一键生成乔布斯风极简科技感竖屏HTML演示稿。当用户需要生成PPT、演示文稿、Slides、幻灯片，或要求科技风/极简风/乔布斯风格的演示时触发此技能。输出为单个可直接运行的HTML文件。",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\ppt-generator-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\ppt-generator-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\ppt-generator-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\ppt-generator-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "Self-Improving + Proactive Agent",
+          "description": "Self-reflection + Self-criticism + Self-learning + Self-organizing memory. Agent evaluates its own work, catches mistakes, and improves permanently. Use when (1) a command, tool, API, or operation fails; (2) the user corrects you or rejects your work; (3) you realize your knowledge is outdated or incorrect; (4) you discover a better approach; (5) the user explicitly installs or references the skill for the current task.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-1.2.16\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-1.2.16",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-1.2.16\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-1.2.16"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "skill-vetter",
+          "description": "Security-first skill vetting for AI agents. Use before installing any skill from ClawdHub, GitHub, or other sources. Checks for red flags, permission scope, and suspicious patterns.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\skill-vetter-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\skill-vetter-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\skill-vetter-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\skill-vetter-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "status",
+          "description": "显示所有项目的当前状态、进度和路径。输入 /status 触发。",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\status\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\status",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\status\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\status"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "frontend-design",
+          "description": "Expert frontend design guidelines for creating beautiful, modern UIs. Use when building landing pages, dashboards, or any user interface.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\superdesign-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\superdesign-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\superdesign-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\superdesign-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "video-transcript-downloader",
+          "description": "Download videos, audio, subtitles, and clean paragraph-style transcripts from YouTube and any other yt-dlp supported site. Use when asked to “download this video”, “save this clip”, “rip audio”, “get subtitles”, “get transcript”, or to troubleshoot yt-dlp/ffmpeg and formats/playlists.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\video-transcript-downloader-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\video-transcript-downloader-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\video-transcript-downloader-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\video-transcript-downloader-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "xhs-content-creator",
+          "description": "Generate Xiaohongshu (小红书/RED) content optimized for the platform's CES algorithm. Use when: (1) creating xiaohongshu/小红书 posts, (2) writing Chinese social media content for RED, (3) generating content with xiaohongshu SEO optimization, (4) planning xiaohongshu content calendars. Supports diary-style, tutorial, review, and list formats with proper AI content labeling.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\xhs-content-creator-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xhs-content-creator-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\xhs-content-creator-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xhs-content-creator-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "xiaohongshu-crawler",
+          "description": "小红书内容爬取工具，支持搜索笔记（需要登录）、获取笔记详情、用户信息、热门笔记等公开内容爬取功能。",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-crawler-1.0.1\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-crawler-1.0.1",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-crawler-1.0.1\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-crawler-1.0.1"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "xiaohongshu-publish",
+          "description": "小红书长文发布。用于在网页版小红书创作服务平台发布长文笔记。当用户说\"发小红书\"、\"发小红书长文\"、\"写一篇小红书\"时使用此技能。",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-publish-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-publish-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-publish-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-publish-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "cold-email",
+          "description": "Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Covers subject lines, opening lines, body copy, CTAs, personalization, and multi-touch follow-up sequences.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\copywriting\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\copywriting",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\copywriting\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\copywriting"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "deep-research",
+          "description": "Conducts enterprise-grade research with multi-source synthesis, citation tracking, and verification. Produces citation-backed reports through a structured pipeline with source credibility scoring. Triggers on \"deep research\", \"comprehensive analysis\", \"research report\", \"compare X vs Y\", \"analyze trends\", or \"state of the art\". Not for simple lookups, debugging, or questions answerable with 1-2 searches.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\deep-research\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\deep-research",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\deep-research\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\deep-research"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "documentation-writer",
+          "description": "Diátaxis Documentation Expert. An expert technical writer specializing in creating high-quality software documentation, guided by the principles and structure of the Diátaxis technical documentation authoring framework.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\documentation-writer\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\documentation-writer",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\documentation-writer\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\documentation-writer"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "feishu-bot-builder",
+          "description": "Build and configure Feishu (Lark) bots with OpenClaw. Use when user wants to create a new Feishu bot, add a new Feishu app/channel, configure multi-account Feishu support, or set up Feishu bot capabilities. Triggers on phrases like \"create feishu bot\", \"add feishu channel\", \"new feishu app\", \"configure feishu account\".",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\feishu-bot-builder\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\feishu-bot-builder",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\feishu-bot-builder\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\feishu-bot-builder"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "jimeng-api-image-gen",
+          "description": "(project - Skill) Generate AI images using Volcengine Jimeng API 4.0. Use when users request image generation from text prompts, image-to-image editing, or batch image creation. Triggers include \"generate image\", \"create picture\", \"AI image\", \"Jimeng\", \"Seedream\", or any request involving AI-powered image creation from descriptions.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\jimeng-api-image-gen\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\jimeng-api-image-gen",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\jimeng-api-image-gen\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\jimeng-api-image-gen"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "personal-productivity",
+          "description": "Help users manage their time and tasks more effectively. Use when someone is overwhelmed with work, struggling with focus, trying to balance multiple responsibilities, or asking how to get more done.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\personal-productivity\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\personal-productivity",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\personal-productivity\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\personal-productivity"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "web-scraping",
+          "description": "Web scraping with anti-bot bypass, content extraction, undocumented APIs and poison pill detection. Use when extracting content from websites, handling paywalls, implementing scraping cascades or processing social media. Covers requests, trafilatura, Playwright with stealth mode, yt-dlp and instaloader patterns.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\web-scraping\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\web-scraping",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\web-scraping\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\web-scraping"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "writing-skills",
+          "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\writing-skills\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\writing-skills",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\writing-skills\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\writing-skills"
+          },
+          "disableModelInvocation": false
+        }
+      ],
+      "version": 0
+    },
+    "status": "done",
+    "startedAt": 1774786401695,
+    "modelProvider": "minimax-portal",
+    "model": "MiniMax-M2.7",
+    "contextTokens": 1000000,
+    "systemPromptReport": {
+      "source": "run",
+      "generatedAt": 1774786401645,
+      "sessionId": "b8e01ee6-ae56-4ad8-8c46-b09825e39fea",
+      "sessionKey": "agent:huangzi:feishu:group:oc_1336f3dc638298fb2dab356c5824db20",
+      "provider": "minimax-portal",
+      "model": "MiniMax-M2.7",
+      "workspaceDir": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace",
+      "bootstrapMaxChars": 20000,
+      "bootstrapTotalMaxChars": 150000,
+      "bootstrapTruncation": {
+        "warningMode": "once",
+        "warningShown": false,
+        "truncatedFiles": 0,
+        "nearLimitFiles": 0,
+        "totalNearLimit": false
+      },
+      "sandbox": {
+        "mode": "off",
+        "sandboxed": false
+      },
+      "systemPrompt": {
+        "chars": 35097,
+        "projectContextChars": 7301,
+        "nonProjectContextChars": 27796
+      },
+      "injectedWorkspaceFiles": [
+        {
+          "name": "AGENTS.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\AGENTS.md",
+          "missing": false,
+          "rawChars": 1024,
+          "injectedChars": 1024,
+          "truncated": false
+        },
+        {
+          "name": "SOUL.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\SOUL.md",
+          "missing": false,
+          "rawChars": 1525,
+          "injectedChars": 1525,
+          "truncated": false
+        },
+        {
+          "name": "TOOLS.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\TOOLS.md",
+          "missing": false,
+          "rawChars": 850,
+          "injectedChars": 850,
+          "truncated": false
+        },
+        {
+          "name": "IDENTITY.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\IDENTITY.md",
+          "missing": false,
+          "rawChars": 1686,
+          "injectedChars": 1686,
+          "truncated": false
+        },
+        {
+          "name": "USER.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\USER.md",
+          "missing": false,
+          "rawChars": 474,
+          "injectedChars": 474,
+          "truncated": false
+        },
+        {
+          "name": "HEARTBEAT.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\HEARTBEAT.md",
+          "missing": false,
+          "rawChars": 167,
+          "injectedChars": 167,
+          "truncated": false
+        },
+        {
+          "name": "BOOTSTRAP.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\BOOTSTRAP.md",
+          "missing": true,
+          "rawChars": 0,
+          "injectedChars": 93,
+          "truncated": false
+        },
+        {
+          "name": "MEMORY.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\MEMORY.md",
+          "missing": false,
+          "rawChars": 680,
+          "injectedChars": 680,
+          "truncated": false
+        }
+      ],
+      "skills": {
+        "promptChars": 19410,
+        "entries": [
+          {
+            "name": "feishu-doc",
+            "blockChars": 304
+          },
+          {
+            "name": "feishu-drive",
+            "blockChars": 296
+          },
+          {
+            "name": "feishu-perm",
+            "blockChars": 318
+          },
+          {
+            "name": "feishu-wiki",
+            "blockChars": 298
+          },
+          {
+            "name": "coding-agent",
+            "blockChars": 836
+          },
+          {
+            "name": "gh-issues",
+            "blockChars": 512
+          },
+          {
+            "name": "github",
+            "blockChars": 576
+          },
+          {
+            "name": "healthcheck",
+            "blockChars": 495
+          },
+          {
+            "name": "node-connect",
+            "blockChars": 545
+          },
+          {
+            "name": "obsidian",
+            "blockChars": 223
+          },
+          {
+            "name": "skill-creator",
+            "blockChars": 763
+          },
+          {
+            "name": "weather",
+            "blockChars": 420
+          },
+          {
+            "name": "humanizer-zh",
+            "blockChars": 308
+          },
+          {
+            "name": "Min2.7",
+            "blockChars": 168
+          },
+          {
+            "name": "agent-browser",
+            "blockChars": 284
+          },
+          {
+            "name": "self-improvement",
+            "blockChars": 639
+          },
+          {
+            "name": "automation-workflows",
+            "blockChars": 750
+          },
+          {
+            "name": "calendar",
+            "blockChars": 247
+          },
+          {
+            "name": "content-marketing",
+            "blockChars": 348
+          },
+          {
+            "name": "cover-image",
+            "blockChars": 420
+          },
+          {
+            "name": "coze-web-search",
+            "blockChars": 275
+          },
+          {
+            "name": "Excel / XLSX",
+            "blockChars": 507
+          },
+          {
+            "name": "find-skills",
+            "blockChars": 483
+          },
+          {
+            "name": "newsletter",
+            "blockChars": 507
+          },
+          {
+            "name": "openclaw-auto-updater",
+            "blockChars": 377
+          },
+          {
+            "name": "multi-search-engine",
+            "blockChars": 379
+          },
+          {
+            "name": "tavily-search",
+            "blockChars": 447
+          },
+          {
+            "name": "Powerpoint / PPTX",
+            "blockChars": 494
+          },
+          {
+            "name": "ppt-generator",
+            "blockChars": 253
+          },
+          {
+            "name": "Self-Improving + Proactive Agent",
+            "blockChars": 598
+          },
+          {
+            "name": "skill-vetter",
+            "blockChars": 333
+          },
+          {
+            "name": "status",
+            "blockChars": 166
+          },
+          {
+            "name": "frontend-design",
+            "blockChars": 291
+          },
+          {
+            "name": "video-transcript-downloader",
+            "blockChars": 467
+          },
+          {
+            "name": "xhs-content-creator",
+            "blockChars": 541
+          },
+          {
+            "name": "xiaohongshu-crawler",
+            "blockChars": 215
+          },
+          {
+            "name": "xiaohongshu-publish",
+            "blockChars": 261
+          },
+          {
+            "name": "cold-email",
+            "blockChars": 450
+          },
+          {
+            "name": "deep-research",
+            "blockChars": 613
+          },
+          {
+            "name": "documentation-writer",
+            "blockChars": 379
+          },
+          {
+            "name": "feishu-bot-builder",
+            "blockChars": 516
+          },
+          {
+            "name": "jimeng-api-image-gen",
+            "blockChars": 544
+          },
+          {
+            "name": "personal-productivity",
+            "blockChars": 361
+          },
+          {
+            "name": "web-scraping",
+            "blockChars": 457
+          },
+          {
+            "name": "writing-skills",
+            "blockChars": 245
+          }
+        ]
+      },
+      "tools": {
+        "listChars": 752,
+        "schemaChars": 7618,
+        "entries": [
+          {
+            "name": "read",
+            "summaryChars": 298,
+            "schemaChars": 574,
+            "propertiesCount": 6
+          },
+          {
+            "name": "edit",
+            "summaryChars": 511,
+            "schemaChars": 2470,
+            "propertiesCount": 13
+          },
+          {
+            "name": "write",
+            "summaryChars": 127,
+            "schemaChars": 497,
+            "propertiesCount": 5
+          },
+          {
+            "name": "generate_image",
+            "summaryChars": 19,
+            "schemaChars": 270,
+            "propertiesCount": 3
+          },
+          {
+            "name": "edit_image",
+            "summaryChars": 12,
+            "schemaChars": 178,
+            "propertiesCount": 2
+          },
+          {
+            "name": "variations",
+            "summaryChars": 6,
+            "schemaChars": 111,
+            "propertiesCount": 1
+          },
+          {
+            "name": "get_stock_price",
+            "summaryChars": 13,
+            "schemaChars": 126,
+            "propertiesCount": 1
+          },
+          {
+            "name": "get_market_data",
+            "summaryChars": 25,
+            "schemaChars": 33,
+            "propertiesCount": 0
+          },
+          {
+            "name": "get_news",
+            "summaryChars": 6,
+            "schemaChars": 86,
+            "propertiesCount": 1
+          },
+          {
+            "name": "analyze",
+            "summaryChars": 17,
+            "schemaChars": 165,
+            "propertiesCount": 2
+          },
+          {
+            "name": "get_recommendations",
+            "summaryChars": 6,
+            "schemaChars": 186,
+            "propertiesCount": 2
+          },
+          {
+            "name": "search_flights",
+            "summaryChars": 9,
+            "schemaChars": 221,
+            "propertiesCount": 3
+          },
+          {
+            "name": "search_hotels",
+            "summaryChars": 9,
+            "schemaChars": 145,
+            "propertiesCount": 2
+          },
+          {
+            "name": "get_weather",
+            "summaryChars": 6,
+            "schemaChars": 91,
+            "propertiesCount": 1
+          },
+          {
+            "name": "create_itinerary",
+            "summaryChars": 8,
+            "schemaChars": 378,
+            "propertiesCount": 5
+          },
+          {
+            "name": "list_destinations",
+            "summaryChars": 8,
+            "schemaChars": 33,
+            "propertiesCount": 0
+          },
+          {
+            "name": "generate_ppt",
+            "summaryChars": 11,
+            "schemaChars": 291,
+            "propertiesCount": 4
+          },
+          {
+            "name": "generate_report",
+            "summaryChars": 6,
+            "schemaChars": 238,
+            "propertiesCount": 3
+          },
+          {
+            "name": "create_presentation",
+            "summaryChars": 18,
+            "schemaChars": 176,
+            "propertiesCount": 2
+          },
+          {
+            "name": "create_content",
+            "summaryChars": 6,
+            "schemaChars": 287,
+            "propertiesCount": 4
+          },
+          {
+            "name": "list_templates",
+            "summaryChars": 6,
+            "schemaChars": 33,
+            "propertiesCount": 0
+          },
+          {
+            "name": "create_task",
+            "summaryChars": 5,
+            "schemaChars": 333,
+            "propertiesCount": 5
+          },
+          {
+            "name": "update_task",
+            "summaryChars": 6,
+            "schemaChars": 234,
+            "propertiesCount": 3
+          },
+          {
+            "name": "get_task_status",
+            "summaryChars": 6,
+            "schemaChars": 104,
+            "propertiesCount": 1
+          },
+          {
+            "name": "list_tasks",
+            "summaryChars": 6,
+            "schemaChars": 128,
+            "propertiesCount": 2
+          },
+          {
+            "name": "daily_summary",
+            "summaryChars": 8,
+            "schemaChars": 33,
+            "propertiesCount": 0
+          },
+          {
+            "name": "notify",
+            "summaryChars": 4,
+            "schemaChars": 197,
+            "propertiesCount": 3
+          }
+        ]
+      }
+    },
+    "inputTokens": 31628,
+    "outputTokens": 728,
+    "cacheRead": 12901,
+    "cacheWrite": 0,
+    "estimatedCostUsd": 0,
+    "totalTokens": 30179,
+    "totalTokensFresh": true,
+    "endedAt": 1774786434058,
+    "runtimeMs": 32363
+  },
+  "agent:huangzi:feishu:direct:ou_89dbd6700a49a1a703282517c2d595ef": {
+    "sessionId": "55ae8b0a-8471-4a8a-8569-74077194e711",
+    "updatedAt": 1774787915577,
+    "systemSent": true,
+    "abortedLastRun": false,
+    "authProfileOverride": "minimax-portal:default",
+    "authProfileOverrideSource": "auto",
+    "authProfileOverrideCompactionCount": 0,
+    "chatType": "direct",
+    "deliveryContext": {
+      "channel": "feishu",
+      "to": "user:ou_89dbd6700a49a1a703282517c2d595ef",
+      "accountId": "huangzi"
+    },
+    "lastChannel": "feishu",
+    "lastTo": "user:ou_89dbd6700a49a1a703282517c2d595ef",
+    "lastAccountId": "huangzi",
+    "origin": {
+      "label": "ou_89dbd6700a49a1a703282517c2d595ef",
+      "provider": "feishu",
+      "surface": "feishu",
+      "chatType": "direct",
+      "from": "feishu:ou_89dbd6700a49a1a703282517c2d595ef",
+      "to": "user:ou_89dbd6700a49a1a703282517c2d595ef",
+      "accountId": "huangzi"
+    },
+    "sessionFile": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\sessions\\55ae8b0a-8471-4a8a-8569-74077194e711.jsonl",
+    "compactionCount": 0,
+    "skillsSnapshot": {
+      "prompt": "\n\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nWhen a skill file references a relative path, resolve it against the skill directory (parent of SKILL.md / dirname of the path) and use that absolute path in tool commands.\n\n<available_skills>\n  <skill>\n    <name>feishu-doc</name>\n    <description>Feishu document read/write operations. Activate when user mentions Feishu docs, cloud docs, or docx links.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-drive</name>\n    <description>Feishu cloud storage file management. Activate when user mentions cloud space, folders, drive.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-perm</name>\n    <description>Feishu permission management for documents and files. Activate when user mentions sharing, permissions, collaborators.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-wiki</name>\n    <description>Feishu knowledge base navigation. Activate when user mentions knowledge base, wiki, or wiki links.\n</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coding-agent</name>\n    <description>Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:&quot;acp&quot;), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>gh-issues</name>\n    <description>Fetch GitHub issues, spawn sub-agents to implement fixes and open PRs, then monitor and address PR review comments. Usage: /gh-issues [owner/repo] [--label bug] [--limit 5] [--milestone v1.0] [--assignee @me] [--fork user/repo] [--watch] [--interval 5] [--reviews-only] [--cron] [--dry-run] [--model glm-5] [--notify-channel -1002381931352]</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>github</name>\n    <description>GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>healthcheck</name>\n    <description>Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>node-connect</name>\n    <description>Diagnose OpenClaw node connection and pairing failures for Android, iOS, and macOS companion apps. Use when QR/setup code/manual connect fails, local Wi-Fi works but VPS/tailnet does not, or errors mention pairing required, unauthorized, bootstrap token invalid or expired, gateway.bind, gateway.remote.url, Tailscale, or plugins.entries.device-pair.config.publicUrl.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>obsidian</name>\n    <description>Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.</description>\n    <location>~/.openclaw\\skills\\obsidian-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-creator</name>\n    <description>Create, edit, improve, or audit AgentSkills. Use when creating a new skill from scratch or when asked to improve, review, audit, tidy up, or clean up an existing skill or SKILL.md file. Also use when editing or restructuring a skill directory (moving files to references/ or scripts/, removing stale content, validating against the AgentSkills spec). Triggers on phrases like &quot;create a skill&quot;, &quot;author a skill&quot;, &quot;tidy up a skill&quot;, &quot;improve this skill&quot;, &quot;review the skill&quot;, &quot;clean up the skill&quot;, &quot;audit the skill&quot;.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>weather</name>\n    <description>Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.</description>\n    <location>~/AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>humanizer-zh</name>\n    <description>去除文本中的 AI 生成痕迹。适用于编辑或审阅文本，使其听起来更自然、更像人类书写。\n基于维基百科的&quot;AI 写作特征&quot;综合指南。检测并修复以下模式：夸大的象征意义、\n宣传性语言、以 -ing 结尾的肤浅分析、模糊的归因、破折号过度使用、三段式法则、\nAI 词汇、否定式排比、过多的连接性短语。\n</description>\n    <location>~/.openclaw\\skills\\AI-text-humanizer\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Min2.7</name>\n    <description>切换到 MiniMax-M2.7 模式。用户输入 /2.7 时触发。</description>\n    <location>~/.openclaw\\skills\\Min2.7\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>agent-browser</name>\n    <description>Headless browser automation CLI optimized for AI agents with accessibility tree snapshots and ref-based element selection</description>\n    <location>~/.openclaw\\skills\\agent-browser-clawdbot-0.1.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>self-improvement</name>\n    <description>Captures learnings, errors, and corrections to enable continuous improvement. Use when: (1) A command or operation fails unexpectedly, (2) User corrects Claude (&apos;No, that&apos;s wrong...&apos;, &apos;Actually...&apos;), (3) User requests a capability that doesn&apos;t exist, (4) An external API or tool fails, (5) Claude realizes its knowledge is outdated or incorrect, (6) A better approach is discovered for a recurring task. Also review learnings before major tasks.</description>\n    <location>~/.openclaw\\skills\\self-improving-agent-3.0.5\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>automation-workflows</name>\n    <description>Design and implement automation workflows to save time and scale operations as a solopreneur. Use when identifying repetitive tasks to automate, building workflows across tools, setting up triggers and actions, or optimizing existing automations. Covers automation opportunity identification, workflow design, tool selection (Zapier, Make, n8n), testing, and maintenance. Trigger on &quot;automate&quot;, &quot;automation&quot;, &quot;workflow automation&quot;, &quot;save time&quot;, &quot;reduce manual work&quot;, &quot;automate my business&quot;, &quot;no-code automation&quot;.</description>\n    <location>~/.openclaw\\skills\\automation-workflows-0.1.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>calendar</name>\n    <description>Calendar management and scheduling. Create events, manage meetings, and sync across calendar providers.</description>\n    <location>~/.openclaw\\skills\\calendar-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>content-marketing</name>\n    <description>Help users build content marketing strategies. Use when someone is starting a blog, building SEO, creating thought leadership content, or deciding on content formats and distribution channels.</description>\n    <location>~/.openclaw\\skills\\content-marketing\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>cover-image</name>\n    <description>Generate article cover images with 5 dimensions (type, palette, rendering, text, mood). Supports cinematic (2.35:1), widescreen (16:9), and square (1:1) aspects. Use when user asks to &apos;generate cover image&apos;, &apos;create article cover&apos;, or &apos;make cover&apos;.</description>\n    <location>~/.openclaw\\skills\\cover_gen\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>coze-web-search</name>\n    <description>Search the web using coze-coding-dev-sdk. Supports web search, image search, AI summaries, time filters, and site restrictions.</description>\n    <location>~/.openclaw\\skills\\coze_search\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Excel / XLSX</name>\n    <description>Create, inspect, and edit Microsoft Excel workbooks and XLSX files with reliable formulas, dates, types, formatting, recalculation, and template preservation. Use when (1) the task is about Excel, `.xlsx`, `.xlsm`, `.xls`, `.csv`, or `.tsv`; (2) formulas, formatting, workbook structure, or compatibility matter; (3) the file must stay reliable after edits.</description>\n    <location>~/.openclaw\\skills\\excel-xlsx-1.0.2\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>find-skills</name>\n    <description>Helps users discover and install agent skills when they ask questions like &quot;how do I do X&quot;, &quot;find a skill for X&quot;, &quot;is there a skill that can...&quot;, or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.</description>\n    <location>~/.openclaw\\skills\\find-skills-0.1.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>newsletter</name>\n    <description>Plan and grow an email newsletter. Use when the user says &quot;newsletter strategy&quot;, &quot;grow my newsletter&quot;, &quot;newsletter content&quot;, &quot;email newsletter&quot;, &quot;subscriber growth&quot;, &quot;newsletter monetization&quot;, &quot;Substack strategy&quot;, &quot;Beehiiv&quot;, or asks about building, growing, or monetizing a newsletter.</description>\n    <location>~/.openclaw\\skills\\newsletter\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>openclaw-auto-updater</name>\n    <description>Schedule automatic OpenClaw and skill updates with reliable cron templates, timezone-safe scheduling, and clear summary outputs. Use for hands-off maintenance, scheduled upgrades, and concise update reports.</description>\n    <location>~/.openclaw\\skills\\openclaw-auto-updater-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>multi-search-engine</name>\n    <description>Multi search engine integration with 17 engines (8 CN + 9 Global). Supports advanced search operators, time filters, site search, privacy engines, and WolframAlpha knowledge queries. No API keys required.</description>\n    <location>~/.openclaw\\skills\\openclaw-multi-search-engine-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>tavily-search</name>\n    <description>Web search via Tavily API (alternative to Brave). Use when the user asks to search the web / look up sources / find links and Brave web_search is unavailable or undesired. Returns a small set of relevant results (title, url, snippet) and can optionally include short answer summaries.</description>\n    <location>~/.openclaw\\skills\\openclaw-tavily-search-0.1.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Powerpoint / PPTX</name>\n    <description>Create, inspect, and edit Microsoft PowerPoint presentations and PPTX decks with reliable layouts, templates, placeholders, notes, charts, and visual QA. Use when (1) the task is about PowerPoint or `.pptx`; (2) layouts, placeholders, notes, charts, comments, or template fidelity matter; (3) the deck must render cleanly after edits.</description>\n    <location>~/.openclaw\\skills\\powerpoint-pptx-1.0.1\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>ppt-generator</name>\n    <description>将用户讲稿一键生成乔布斯风极简科技感竖屏HTML演示稿。当用户需要生成PPT、演示文稿、Slides、幻灯片，或要求科技风/极简风/乔布斯风格的演示时触发此技能。输出为单个可直接运行的HTML文件。</description>\n    <location>~/.openclaw\\skills\\ppt-generator-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>Self-Improving + Proactive Agent</name>\n    <description>Self-reflection + Self-criticism + Self-learning + Self-organizing memory. Agent evaluates its own work, catches mistakes, and improves permanently. Use when (1) a command, tool, API, or operation fails; (2) the user corrects you or rejects your work; (3) you realize your knowledge is outdated or incorrect; (4) you discover a better approach; (5) the user explicitly installs or references the skill for the current task.</description>\n    <location>~/.openclaw\\skills\\self-improving-1.2.16\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>skill-vetter</name>\n    <description>Security-first skill vetting for AI agents. Use before installing any skill from ClawdHub, GitHub, or other sources. Checks for red flags, permission scope, and suspicious patterns.</description>\n    <location>~/.openclaw\\skills\\skill-vetter-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>status</name>\n    <description>显示所有项目的当前状态、进度和路径。输入 /status 触发。</description>\n    <location>~/.openclaw\\skills\\status\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>frontend-design</name>\n    <description>Expert frontend design guidelines for creating beautiful, modern UIs. Use when building landing pages, dashboards, or any user interface.</description>\n    <location>~/.openclaw\\skills\\superdesign-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>video-transcript-downloader</name>\n    <description>Download videos, audio, subtitles, and clean paragraph-style transcripts from YouTube and any other yt-dlp supported site. Use when asked to “download this video”, “save this clip”, “rip audio”, “get subtitles”, “get transcript”, or to troubleshoot yt-dlp/ffmpeg and formats/playlists.</description>\n    <location>~/.openclaw\\skills\\video-transcript-downloader-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>xhs-content-creator</name>\n    <description>Generate Xiaohongshu (小红书/RED) content optimized for the platform&apos;s CES algorithm. Use when: (1) creating xiaohongshu/小红书 posts, (2) writing Chinese social media content for RED, (3) generating content with xiaohongshu SEO optimization, (4) planning xiaohongshu content calendars. Supports diary-style, tutorial, review, and list formats with proper AI content labeling.</description>\n    <location>~/.openclaw\\skills\\xhs-content-creator-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>xiaohongshu-crawler</name>\n    <description>小红书内容爬取工具，支持搜索笔记（需要登录）、获取笔记详情、用户信息、热门笔记等公开内容爬取功能。</description>\n    <location>~/.openclaw\\skills\\xiaohongshu-crawler-1.0.1\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>xiaohongshu-publish</name>\n    <description>小红书长文发布。用于在网页版小红书创作服务平台发布长文笔记。当用户说&quot;发小红书&quot;、&quot;发小红书长文&quot;、&quot;写一篇小红书&quot;时使用此技能。</description>\n    <location>~/.openclaw\\skills\\xiaohongshu-publish-1.0.0\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>cold-email</name>\n    <description>Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Covers subject lines, opening lines, body copy, CTAs, personalization, and multi-touch follow-up sequences.</description>\n    <location>~/.agents\\skills\\copywriting\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>deep-research</name>\n    <description>Conducts enterprise-grade research with multi-source synthesis, citation tracking, and verification. Produces citation-backed reports through a structured pipeline with source credibility scoring. Triggers on &quot;deep research&quot;, &quot;comprehensive analysis&quot;, &quot;research report&quot;, &quot;compare X vs Y&quot;, &quot;analyze trends&quot;, or &quot;state of the art&quot;. Not for simple lookups, debugging, or questions answerable with 1-2 searches.</description>\n    <location>~/.agents\\skills\\deep-research\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>documentation-writer</name>\n    <description>Diátaxis Documentation Expert. An expert technical writer specializing in creating high-quality software documentation, guided by the principles and structure of the Diátaxis technical documentation authoring framework.</description>\n    <location>~/.agents\\skills\\documentation-writer\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>feishu-bot-builder</name>\n    <description>Build and configure Feishu (Lark) bots with OpenClaw. Use when user wants to create a new Feishu bot, add a new Feishu app/channel, configure multi-account Feishu support, or set up Feishu bot capabilities. Triggers on phrases like &quot;create feishu bot&quot;, &quot;add feishu channel&quot;, &quot;new feishu app&quot;, &quot;configure feishu account&quot;.</description>\n    <location>~/.agents\\skills\\feishu-bot-builder\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>jimeng-api-image-gen</name>\n    <description>(project - Skill) Generate AI images using Volcengine Jimeng API 4.0. Use when users request image generation from text prompts, image-to-image editing, or batch image creation. Triggers include &quot;generate image&quot;, &quot;create picture&quot;, &quot;AI image&quot;, &quot;Jimeng&quot;, &quot;Seedream&quot;, or any request involving AI-powered image creation from descriptions.</description>\n    <location>~/.agents\\skills\\jimeng-api-image-gen\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>personal-productivity</name>\n    <description>Help users manage their time and tasks more effectively. Use when someone is overwhelmed with work, struggling with focus, trying to balance multiple responsibilities, or asking how to get more done.</description>\n    <location>~/.agents\\skills\\personal-productivity\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>web-scraping</name>\n    <description>Web scraping with anti-bot bypass, content extraction, undocumented APIs and poison pill detection. Use when extracting content from websites, handling paywalls, implementing scraping cascades or processing social media. Covers requests, trafilatura, Playwright with stealth mode, yt-dlp and instaloader patterns.</description>\n    <location>~/.agents\\skills\\web-scraping\\SKILL.md</location>\n  </skill>\n  <skill>\n    <name>writing-skills</name>\n    <description>Use when creating new skills, editing existing skills, or verifying skills work before deployment</description>\n    <location>~/.agents\\skills\\writing-skills\\SKILL.md</location>\n  </skill>\n</available_skills>",
+      "skills": [
+        {
+          "name": "feishu-doc"
+        },
+        {
+          "name": "feishu-drive"
+        },
+        {
+          "name": "feishu-perm"
+        },
+        {
+          "name": "feishu-wiki"
+        },
+        {
+          "name": "coding-agent",
+          "requiredEnv": []
+        },
+        {
+          "name": "gh-issues",
+          "primaryEnv": "GH_TOKEN",
+          "requiredEnv": []
+        },
+        {
+          "name": "github",
+          "requiredEnv": []
+        },
+        {
+          "name": "healthcheck"
+        },
+        {
+          "name": "node-connect"
+        },
+        {
+          "name": "obsidian"
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "weather",
+          "requiredEnv": []
+        },
+        {
+          "name": "humanizer-zh"
+        },
+        {
+          "name": "Min2.7"
+        },
+        {
+          "name": "agent-browser"
+        },
+        {
+          "name": "self-improvement"
+        },
+        {
+          "name": "automation-workflows"
+        },
+        {
+          "name": "calendar"
+        },
+        {
+          "name": "content-marketing"
+        },
+        {
+          "name": "cover-image"
+        },
+        {
+          "name": "coze-web-search",
+          "requiredEnv": []
+        },
+        {
+          "name": "Excel / XLSX"
+        },
+        {
+          "name": "find-skills"
+        },
+        {
+          "name": "newsletter"
+        },
+        {
+          "name": "openclaw-auto-updater"
+        },
+        {
+          "name": "multi-search-engine"
+        },
+        {
+          "name": "tavily-search"
+        },
+        {
+          "name": "polymarket",
+          "requiredEnv": []
+        },
+        {
+          "name": "Powerpoint / PPTX"
+        },
+        {
+          "name": "ppt-generator"
+        },
+        {
+          "name": "Self-Improving + Proactive Agent"
+        },
+        {
+          "name": "skill-vetter"
+        },
+        {
+          "name": "status"
+        },
+        {
+          "name": "frontend-design"
+        },
+        {
+          "name": "video-transcript-downloader"
+        },
+        {
+          "name": "xhs-content-creator"
+        },
+        {
+          "name": "xiaohongshu-crawler"
+        },
+        {
+          "name": "xiaohongshu-publish"
+        },
+        {
+          "name": "cold-email"
+        },
+        {
+          "name": "deep-research"
+        },
+        {
+          "name": "documentation-writer"
+        },
+        {
+          "name": "feishu-bot-builder"
+        },
+        {
+          "name": "jimeng-api-image-gen"
+        },
+        {
+          "name": "personal-productivity"
+        },
+        {
+          "name": "web-scraping"
+        },
+        {
+          "name": "writing-skills"
+        }
+      ],
+      "resolvedSkills": [
+        {
+          "name": "feishu-doc",
+          "description": "Feishu document read/write operations. Activate when user mentions Feishu docs, cloud docs, or docx links.\n",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc\\SKILL.md",
+            "source": "openclaw-extra",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-doc"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "feishu-drive",
+          "description": "Feishu cloud storage file management. Activate when user mentions cloud space, folders, drive.\n",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive\\SKILL.md",
+            "source": "openclaw-extra",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-drive"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "feishu-perm",
+          "description": "Feishu permission management for documents and files. Activate when user mentions sharing, permissions, collaborators.\n",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm\\SKILL.md",
+            "source": "openclaw-extra",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-perm"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "feishu-wiki",
+          "description": "Feishu knowledge base navigation. Activate when user mentions knowledge base, wiki, or wiki links.\n",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki\\SKILL.md",
+            "source": "openclaw-extra",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\dist\\extensions\\feishu\\skills\\feishu-wiki"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "coding-agent",
+          "description": "Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\coding-agent"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "gh-issues",
+          "description": "Fetch GitHub issues, spawn sub-agents to implement fixes and open PRs, then monitor and address PR review comments. Usage: /gh-issues [owner/repo] [--label bug] [--limit 5] [--milestone v1.0] [--assignee @me] [--fork user/repo] [--watch] [--interval 5] [--reviews-only] [--cron] [--dry-run] [--model glm-5] [--notify-channel -1002381931352]",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\gh-issues"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "github",
+          "description": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\github"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "healthcheck",
+          "description": "Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\healthcheck"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "node-connect",
+          "description": "Diagnose OpenClaw node connection and pairing failures for Android, iOS, and macOS companion apps. Use when QR/setup code/manual connect fails, local Wi-Fi works but VPS/tailnet does not, or errors mention pairing required, unauthorized, bootstrap token invalid or expired, gateway.bind, gateway.remote.url, Tailscale, or plugins.entries.device-pair.config.publicUrl.",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\node-connect"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "obsidian",
+          "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\obsidian-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\obsidian-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\obsidian-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\obsidian-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "skill-creator",
+          "description": "Create, edit, improve, or audit AgentSkills. Use when creating a new skill from scratch or when asked to improve, review, audit, tidy up, or clean up an existing skill or SKILL.md file. Also use when editing or restructuring a skill directory (moving files to references/ or scripts/, removing stale content, validating against the AgentSkills spec). Triggers on phrases like \"create a skill\", \"author a skill\", \"tidy up a skill\", \"improve this skill\", \"review the skill\", \"clean up the skill\", \"audit the skill\".",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\skill-creator"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "weather",
+          "description": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.",
+          "filePath": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather\\SKILL.md",
+            "source": "openclaw-bundled",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\AppData\\Roaming\\npm\\node_modules\\openclaw\\skills\\weather"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "humanizer-zh",
+          "description": "去除文本中的 AI 生成痕迹。适用于编辑或审阅文本，使其听起来更自然、更像人类书写。\n基于维基百科的\"AI 写作特征\"综合指南。检测并修复以下模式：夸大的象征意义、\n宣传性语言、以 -ing 结尾的肤浅分析、模糊的归因、破折号过度使用、三段式法则、\nAI 词汇、否定式排比、过多的连接性短语。\n",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\AI-text-humanizer\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\AI-text-humanizer",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\AI-text-humanizer\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\AI-text-humanizer"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "Min2.7",
+          "description": "切换到 MiniMax-M2.7 模式。用户输入 /2.7 时触发。",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\Min2.7\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\Min2.7",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\Min2.7\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\Min2.7"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "agent-browser",
+          "description": "Headless browser automation CLI optimized for AI agents with accessibility tree snapshots and ref-based element selection",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\agent-browser-clawdbot-0.1.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\agent-browser-clawdbot-0.1.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\agent-browser-clawdbot-0.1.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\agent-browser-clawdbot-0.1.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "self-improvement",
+          "description": "Captures learnings, errors, and corrections to enable continuous improvement. Use when: (1) A command or operation fails unexpectedly, (2) User corrects Claude ('No, that's wrong...', 'Actually...'), (3) User requests a capability that doesn't exist, (4) An external API or tool fails, (5) Claude realizes its knowledge is outdated or incorrect, (6) A better approach is discovered for a recurring task. Also review learnings before major tasks.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-agent-3.0.5\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-agent-3.0.5",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-agent-3.0.5\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-agent-3.0.5"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "automation-workflows",
+          "description": "Design and implement automation workflows to save time and scale operations as a solopreneur. Use when identifying repetitive tasks to automate, building workflows across tools, setting up triggers and actions, or optimizing existing automations. Covers automation opportunity identification, workflow design, tool selection (Zapier, Make, n8n), testing, and maintenance. Trigger on \"automate\", \"automation\", \"workflow automation\", \"save time\", \"reduce manual work\", \"automate my business\", \"no-code automation\".",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\automation-workflows-0.1.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\automation-workflows-0.1.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\automation-workflows-0.1.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\automation-workflows-0.1.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "calendar",
+          "description": "Calendar management and scheduling. Create events, manage meetings, and sync across calendar providers.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\calendar-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\calendar-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\calendar-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\calendar-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "content-marketing",
+          "description": "Help users build content marketing strategies. Use when someone is starting a blog, building SEO, creating thought leadership content, or deciding on content formats and distribution channels.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\content-marketing\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\content-marketing",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\content-marketing\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\content-marketing"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "cover-image",
+          "description": "Generate article cover images with 5 dimensions (type, palette, rendering, text, mood). Supports cinematic (2.35:1), widescreen (16:9), and square (1:1) aspects. Use when user asks to 'generate cover image', 'create article cover', or 'make cover'.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\cover_gen\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\cover_gen",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\cover_gen\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\cover_gen"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "coze-web-search",
+          "description": "Search the web using coze-coding-dev-sdk. Supports web search, image search, AI summaries, time filters, and site restrictions.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\coze_search\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\coze_search",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\coze_search\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\coze_search"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "Excel / XLSX",
+          "description": "Create, inspect, and edit Microsoft Excel workbooks and XLSX files with reliable formulas, dates, types, formatting, recalculation, and template preservation. Use when (1) the task is about Excel, `.xlsx`, `.xlsm`, `.xls`, `.csv`, or `.tsv`; (2) formulas, formatting, workbook structure, or compatibility matter; (3) the file must stay reliable after edits.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\excel-xlsx-1.0.2\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\excel-xlsx-1.0.2",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\excel-xlsx-1.0.2\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\excel-xlsx-1.0.2"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "find-skills",
+          "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\find-skills-0.1.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\find-skills-0.1.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\find-skills-0.1.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\find-skills-0.1.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "newsletter",
+          "description": "Plan and grow an email newsletter. Use when the user says \"newsletter strategy\", \"grow my newsletter\", \"newsletter content\", \"email newsletter\", \"subscriber growth\", \"newsletter monetization\", \"Substack strategy\", \"Beehiiv\", or asks about building, growing, or monetizing a newsletter.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\newsletter\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\newsletter",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\newsletter\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\newsletter"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "openclaw-auto-updater",
+          "description": "Schedule automatic OpenClaw and skill updates with reliable cron templates, timezone-safe scheduling, and clear summary outputs. Use for hands-off maintenance, scheduled upgrades, and concise update reports.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-auto-updater-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-auto-updater-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-auto-updater-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-auto-updater-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "multi-search-engine",
+          "description": "Multi search engine integration with 17 engines (8 CN + 9 Global). Supports advanced search operators, time filters, site search, privacy engines, and WolframAlpha knowledge queries. No API keys required.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-multi-search-engine-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-multi-search-engine-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-multi-search-engine-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-multi-search-engine-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "tavily-search",
+          "description": "Web search via Tavily API (alternative to Brave). Use when the user asks to search the web / look up sources / find links and Brave web_search is unavailable or undesired. Returns a small set of relevant results (title, url, snippet) and can optionally include short answer summaries.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-tavily-search-0.1.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-tavily-search-0.1.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-tavily-search-0.1.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\openclaw-tavily-search-0.1.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "Powerpoint / PPTX",
+          "description": "Create, inspect, and edit Microsoft PowerPoint presentations and PPTX decks with reliable layouts, templates, placeholders, notes, charts, and visual QA. Use when (1) the task is about PowerPoint or `.pptx`; (2) layouts, placeholders, notes, charts, comments, or template fidelity matter; (3) the deck must render cleanly after edits.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\powerpoint-pptx-1.0.1\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\powerpoint-pptx-1.0.1",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\powerpoint-pptx-1.0.1\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\powerpoint-pptx-1.0.1"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "ppt-generator",
+          "description": "将用户讲稿一键生成乔布斯风极简科技感竖屏HTML演示稿。当用户需要生成PPT、演示文稿、Slides、幻灯片，或要求科技风/极简风/乔布斯风格的演示时触发此技能。输出为单个可直接运行的HTML文件。",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\ppt-generator-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\ppt-generator-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\ppt-generator-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\ppt-generator-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "Self-Improving + Proactive Agent",
+          "description": "Self-reflection + Self-criticism + Self-learning + Self-organizing memory. Agent evaluates its own work, catches mistakes, and improves permanently. Use when (1) a command, tool, API, or operation fails; (2) the user corrects you or rejects your work; (3) you realize your knowledge is outdated or incorrect; (4) you discover a better approach; (5) the user explicitly installs or references the skill for the current task.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-1.2.16\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-1.2.16",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-1.2.16\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\self-improving-1.2.16"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "skill-vetter",
+          "description": "Security-first skill vetting for AI agents. Use before installing any skill from ClawdHub, GitHub, or other sources. Checks for red flags, permission scope, and suspicious patterns.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\skill-vetter-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\skill-vetter-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\skill-vetter-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\skill-vetter-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "status",
+          "description": "显示所有项目的当前状态、进度和路径。输入 /status 触发。",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\status\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\status",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\status\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\status"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "frontend-design",
+          "description": "Expert frontend design guidelines for creating beautiful, modern UIs. Use when building landing pages, dashboards, or any user interface.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\superdesign-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\superdesign-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\superdesign-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\superdesign-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "video-transcript-downloader",
+          "description": "Download videos, audio, subtitles, and clean paragraph-style transcripts from YouTube and any other yt-dlp supported site. Use when asked to “download this video”, “save this clip”, “rip audio”, “get subtitles”, “get transcript”, or to troubleshoot yt-dlp/ffmpeg and formats/playlists.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\video-transcript-downloader-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\video-transcript-downloader-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\video-transcript-downloader-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\video-transcript-downloader-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "xhs-content-creator",
+          "description": "Generate Xiaohongshu (小红书/RED) content optimized for the platform's CES algorithm. Use when: (1) creating xiaohongshu/小红书 posts, (2) writing Chinese social media content for RED, (3) generating content with xiaohongshu SEO optimization, (4) planning xiaohongshu content calendars. Supports diary-style, tutorial, review, and list formats with proper AI content labeling.",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\xhs-content-creator-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xhs-content-creator-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\xhs-content-creator-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xhs-content-creator-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "xiaohongshu-crawler",
+          "description": "小红书内容爬取工具，支持搜索笔记（需要登录）、获取笔记详情、用户信息、热门笔记等公开内容爬取功能。",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-crawler-1.0.1\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-crawler-1.0.1",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-crawler-1.0.1\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-crawler-1.0.1"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "xiaohongshu-publish",
+          "description": "小红书长文发布。用于在网页版小红书创作服务平台发布长文笔记。当用户说\"发小红书\"、\"发小红书长文\"、\"写一篇小红书\"时使用此技能。",
+          "filePath": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-publish-1.0.0\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-publish-1.0.0",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-publish-1.0.0\\SKILL.md",
+            "source": "openclaw-managed",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.openclaw\\skills\\xiaohongshu-publish-1.0.0"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "cold-email",
+          "description": "Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Covers subject lines, opening lines, body copy, CTAs, personalization, and multi-touch follow-up sequences.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\copywriting\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\copywriting",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\copywriting\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\copywriting"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "deep-research",
+          "description": "Conducts enterprise-grade research with multi-source synthesis, citation tracking, and verification. Produces citation-backed reports through a structured pipeline with source credibility scoring. Triggers on \"deep research\", \"comprehensive analysis\", \"research report\", \"compare X vs Y\", \"analyze trends\", or \"state of the art\". Not for simple lookups, debugging, or questions answerable with 1-2 searches.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\deep-research\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\deep-research",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\deep-research\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\deep-research"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "documentation-writer",
+          "description": "Diátaxis Documentation Expert. An expert technical writer specializing in creating high-quality software documentation, guided by the principles and structure of the Diátaxis technical documentation authoring framework.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\documentation-writer\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\documentation-writer",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\documentation-writer\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\documentation-writer"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "feishu-bot-builder",
+          "description": "Build and configure Feishu (Lark) bots with OpenClaw. Use when user wants to create a new Feishu bot, add a new Feishu app/channel, configure multi-account Feishu support, or set up Feishu bot capabilities. Triggers on phrases like \"create feishu bot\", \"add feishu channel\", \"new feishu app\", \"configure feishu account\".",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\feishu-bot-builder\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\feishu-bot-builder",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\feishu-bot-builder\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\feishu-bot-builder"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "jimeng-api-image-gen",
+          "description": "(project - Skill) Generate AI images using Volcengine Jimeng API 4.0. Use when users request image generation from text prompts, image-to-image editing, or batch image creation. Triggers include \"generate image\", \"create picture\", \"AI image\", \"Jimeng\", \"Seedream\", or any request involving AI-powered image creation from descriptions.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\jimeng-api-image-gen\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\jimeng-api-image-gen",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\jimeng-api-image-gen\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\jimeng-api-image-gen"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "personal-productivity",
+          "description": "Help users manage their time and tasks more effectively. Use when someone is overwhelmed with work, struggling with focus, trying to balance multiple responsibilities, or asking how to get more done.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\personal-productivity\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\personal-productivity",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\personal-productivity\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\personal-productivity"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "web-scraping",
+          "description": "Web scraping with anti-bot bypass, content extraction, undocumented APIs and poison pill detection. Use when extracting content from websites, handling paywalls, implementing scraping cascades or processing social media. Covers requests, trafilatura, Playwright with stealth mode, yt-dlp and instaloader patterns.",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\web-scraping\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\web-scraping",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\web-scraping\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\web-scraping"
+          },
+          "disableModelInvocation": false
+        },
+        {
+          "name": "writing-skills",
+          "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+          "filePath": "C:\\Users\\Administrator\\.agents\\skills\\writing-skills\\SKILL.md",
+          "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\writing-skills",
+          "sourceInfo": {
+            "path": "C:\\Users\\Administrator\\.agents\\skills\\writing-skills\\SKILL.md",
+            "source": "agents-skills-personal",
+            "scope": "temporary",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\Administrator\\.agents\\skills\\writing-skills"
+          },
+          "disableModelInvocation": false
+        }
+      ],
+      "version": 0
+    },
+    "status": "done",
+    "startedAt": 1774787891181,
+    "modelProvider": "minimax-portal",
+    "model": "MiniMax-M2.7",
+    "contextTokens": 1000000,
+    "systemPromptReport": {
+      "source": "run",
+      "generatedAt": 1774787891010,
+      "sessionId": "55ae8b0a-8471-4a8a-8569-74077194e711",
+      "sessionKey": "agent:huangzi:feishu:direct:ou_89dbd6700a49a1a703282517c2d595ef",
+      "provider": "minimax-portal",
+      "model": "MiniMax-M2.7",
+      "workspaceDir": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace",
+      "bootstrapMaxChars": 20000,
+      "bootstrapTotalMaxChars": 150000,
+      "bootstrapTruncation": {
+        "warningMode": "once",
+        "warningShown": false,
+        "truncatedFiles": 0,
+        "nearLimitFiles": 0,
+        "totalNearLimit": false
+      },
+      "sandbox": {
+        "mode": "off",
+        "sandboxed": false
+      },
+      "systemPrompt": {
+        "chars": 34890,
+        "projectContextChars": 7301,
+        "nonProjectContextChars": 27589
+      },
+      "injectedWorkspaceFiles": [
+        {
+          "name": "AGENTS.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\AGENTS.md",
+          "missing": false,
+          "rawChars": 1024,
+          "injectedChars": 1024,
+          "truncated": false
+        },
+        {
+          "name": "SOUL.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\SOUL.md",
+          "missing": false,
+          "rawChars": 1525,
+          "injectedChars": 1525,
+          "truncated": false
+        },
+        {
+          "name": "TOOLS.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\TOOLS.md",
+          "missing": false,
+          "rawChars": 850,
+          "injectedChars": 850,
+          "truncated": false
+        },
+        {
+          "name": "IDENTITY.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\IDENTITY.md",
+          "missing": false,
+          "rawChars": 1686,
+          "injectedChars": 1686,
+          "truncated": false
+        },
+        {
+          "name": "USER.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\USER.md",
+          "missing": false,
+          "rawChars": 474,
+          "injectedChars": 474,
+          "truncated": false
+        },
+        {
+          "name": "HEARTBEAT.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\HEARTBEAT.md",
+          "missing": false,
+          "rawChars": 167,
+          "injectedChars": 167,
+          "truncated": false
+        },
+        {
+          "name": "BOOTSTRAP.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\BOOTSTRAP.md",
+          "missing": true,
+          "rawChars": 0,
+          "injectedChars": 93,
+          "truncated": false
+        },
+        {
+          "name": "MEMORY.md",
+          "path": "C:\\Users\\Administrator\\.openclaw\\agents\\huangzi\\workspace\\MEMORY.md",
+          "missing": false,
+          "rawChars": 680,
+          "injectedChars": 680,
+          "truncated": false
+        }
+      ],
+      "skills": {
+        "promptChars": 19410,
+        "entries": [
+          {
+            "name": "feishu-doc",
+            "blockChars": 304
+          },
+          {
+            "name": "feishu-drive",
+            "blockChars": 296
+          },
+          {
+            "name": "feishu-perm",
+            "blockChars": 318
+          },
+          {
+            "name": "feishu-wiki",
+            "blockChars": 298
+          },
+          {
+            "name": "coding-agent",
+            "blockChars": 836
+          },
+          {
+            "name": "gh-issues",
+            "blockChars": 512
+          },
+          {
+            "name": "github",
+            "blockChars": 576
+          },
+          {
+            "name": "healthcheck",
+            "blockChars": 495
+          },
+          {
+            "name": "node-connect",
+            "blockChars": 545
+          },
+          {
+            "name": "obsidian",
+            "blockChars": 223
+          },
+          {
+            "name": "skill-creator",
+            "blockChars": 763
+          },
+          {
+            "name": "weather",
+            "blockChars": 420
+          },
+          {
+            "name": "humanizer-zh",
+            "blockChars": 308
+          },
+          {
+            "name": "Min2.7",
+            "blockChars": 168
+          },
+          {
+            "name": "agent-browser",
+            "blockChars": 284
+          },
+          {
+            "name": "self-improvement",
+            "blockChars": 639
+          },
+          {
+            "name": "automation-workflows",
+            "blockChars": 750
+          },
+          {
+            "name": "calendar",
+            "blockChars": 247
+          },
+          {
+            "name": "content-marketing",
+            "blockChars": 348
+          },
+          {
+            "name": "cover-image",
+            "blockChars": 420
+          },
+          {
+            "name": "coze-web-search",
+            "blockChars": 275
+          },
+          {
+            "name": "Excel / XLSX",
+            "blockChars": 507
+          },
+          {
+            "name": "find-skills",
+            "blockChars": 483
+          },
+          {
+            "name": "newsletter",
+            "blockChars": 507
+          },
+          {
+            "name": "openclaw-auto-updater",
+            "blockChars": 377
+          },
+          {
+            "name": "multi-search-engine",
+            "blockChars": 379
+          },
+          {
+            "name": "tavily-search",
+            "blockChars": 447
+          },
+          {
+            "name": "Powerpoint / PPTX",
+            "blockChars": 494
+          },
+          {
+            "name": "ppt-generator",
+            "blockChars": 253
+          },
+          {
+            "name": "Self-Improving + Proactive Agent",
+            "blockChars": 598
+          },
+          {
+            "name": "skill-vetter",
+            "blockChars": 333
+          },
+          {
+            "name": "status",
+            "blockChars": 166
+          },
+          {
+            "name": "frontend-design",
+            "blockChars": 291
+          },
+          {
+            "name": "video-transcript-downloader",
+            "blockChars": 467
+          },
+          {
+            "name": "xhs-content-creator",
+            "blockChars": 541
+          },
+          {
+            "name": "xiaohongshu-crawler",
+            "blockChars": 215
+          },
+          {
+            "name": "xiaohongshu-publish",
+            "blockChars": 261
+          },
+          {
+            "name": "cold-email",
+            "blockChars": 450
+          },
+          {
+            "name": "deep-research",
+            "blockChars": 613
+          },
+          {
+            "name": "documentation-writer",
+            "blockChars": 379
+          },
+          {
+            "name": "feishu-bot-builder",
+            "blockChars": 516
+          },
+          {
+            "name": "jimeng-api-image-gen",
+            "blockChars": 544
+          },
+          {
+            "name": "personal-productivity",
+            "blockChars": 361
+          },
+          {
+            "name": "web-scraping",
+            "blockChars": 457
+          },
+          {
+            "name": "writing-skills",
+            "blockChars": 245
+          }
+        ]
+      },
+      "tools": {
+        "listChars": 752,
+        "schemaChars": 7618,
+        "entries": [
+          {
+            "name": "read",
+            "summaryChars": 298,
+            "schemaChars": 574,
+            "propertiesCount": 6
+          },
+          {
+            "name": "edit",
+            "summaryChars": 511,
+            "schemaChars": 2470,
+            "propertiesCount": 13
+          },
+          {
+            "name": "write",
+            "summaryChars": 127,
+            "schemaChars": 497,
+            "propertiesCount": 5
+          },
+          {
+            "name": "generate_image",
+            "summaryChars": 19,
+            "schemaChars": 270,
+            "propertiesCount": 3
+          },
+          {
+            "name": "edit_image",
+            "summaryChars": 12,
+            "schemaChars": 178,
+            "propertiesCount": 2
+          },
+          {
+            "name": "variations",
+            "summaryChars": 6,
+            "schemaChars": 111,
+            "propertiesCount": 1
+          },
+          {
+            "name": "get_stock_price",
+            "summaryChars": 13,
+            "schemaChars": 126,
+            "propertiesCount": 1
+          },
+          {
+            "name": "get_market_data",
+            "summaryChars": 25,
+            "schemaChars": 33,
+            "propertiesCount": 0
+          },
+          {
+            "name": "get_news",
+            "summaryChars": 6,
+            "schemaChars": 86,
+            "propertiesCount": 1
+          },
+          {
+            "name": "analyze",
+            "summaryChars": 17,
+            "schemaChars": 165,
+            "propertiesCount": 2
+          },
+          {
+            "name": "get_recommendations",
+            "summaryChars": 6,
+            "schemaChars": 186,
+            "propertiesCount": 2
+          },
+          {
+            "name": "search_flights",
+            "summaryChars": 9,
+            "schemaChars": 221,
+            "propertiesCount": 3
+          },
+          {
+            "name": "search_hotels",
+            "summaryChars": 9,
+            "schemaChars": 145,
+            "propertiesCount": 2
+          },
+          {
+            "name": "get_weather",
+            "summaryChars": 6,
+            "schemaChars": 91,
+            "propertiesCount": 1
+          },
+          {
+            "name": "create_itinerary",
+            "summaryChars": 8,
+            "schemaChars": 378,
+            "propertiesCount": 5
+          },
+          {
+            "name": "list_destinations",
+            "summaryChars": 8,
+            "schemaChars": 33,
+            "propertiesCount": 0
+          },
+          {
+            "name": "generate_ppt",
+            "summaryChars": 11,
+            "schemaChars": 291,
+            "propertiesCount": 4
+          },
+          {
+            "name": "generate_report",
+            "summaryChars": 6,
+            "schemaChars": 238,
+            "propertiesCount": 3
+          },
+          {
+            "name": "create_presentation",
+            "summaryChars": 18,
+            "schemaChars": 176,
+            "propertiesCount": 2
+          },
+          {
+            "name": "create_content",
+            "summaryChars": 6,
+            "schemaChars": 287,
+            "propertiesCount": 4
+          },
+          {
+            "name": "list_templates",
+            "summaryChars": 6,
+            "schemaChars": 33,
+            "propertiesCount": 0
+          },
+          {
+            "name": "create_task",
+            "summaryChars": 5,
+            "schemaChars": 333,
+            "propertiesCount": 5
+          },
+          {
+            "name": "update_task",
+            "summaryChars": 6,
+            "schemaChars": 234,
+            "propertiesCount": 3
+          },
+          {
+            "name": "get_task_status",
+            "summaryChars": 6,
+            "schemaChars": 104,
+            "propertiesCount": 1
+          },
+          {
+            "name": "list_tasks",
+            "summaryChars": 6,
+            "schemaChars": 128,
+            "propertiesCount": 2
+          },
+          {
+            "name": "daily_summary",
+            "summaryChars": 8,
+            "schemaChars": 33,
+            "propertiesCount": 0
+          },
+          {
+            "name": "notify",
+            "summaryChars": 4,
+            "schemaChars": 197,
+            "propertiesCount": 3
+          }
+        ]
+      }
+    },
+    "inputTokens": 4960,
+    "outputTokens": 523,
+    "cacheRead": 12845,
+    "cacheWrite": 0,
+    "estimatedCostUsd": 0,
+    "totalTokens": 17750,
+    "totalTokensFresh": true,
+    "endedAt": 1774787914715,
+    "runtimeMs": 23534
+  }
+}

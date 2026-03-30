@@ -1,0 +1,29 @@
+{
+  "static": {
+    "name": "周涛",
+    "name_en": "ZHOU",
+    "feishu_id": "ou_9c391e720ed4088c95681ebeada5dba1",
+    "timezone": "Asia/Shanghai",
+    "preferred_language": "中文",
+    "created_at": "2026-03-23"
+  },
+  "dynamic": {
+    "current_projects": [],
+    "active_agents": ["main", "huangzi", "mangseng", "jikesi", "gulu", "xueqiu", "timo"],
+    "last_active": "2026-03-28",
+    "goals": []
+  },
+  "preferences": {
+    "tone": "简洁专业",
+    "reply_language": "中文",
+    "notification_preference": "minimal",
+    "presentation_style": "极简科技风",
+    "workflow": "自主驱动，简洁指令"
+  },
+  "facts": [],
+  "meta": {
+    "version": "1.0",
+    "last_updated_by": "sentinel",
+    "last_updated_at": "2026-03-28T01:49:00+08:00"
+  }
+}

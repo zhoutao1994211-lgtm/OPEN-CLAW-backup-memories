@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "github": {
+      "version": "1.0.0",
+      "installedAt": 1774160222183
+    },
+    "openai-whisper": {
+      "version": "1.0.0",
+      "installedAt": 1774160402529
+    },
+    "skill-vetter": {
+      "version": "1.0.0",
+      "installedAt": 1774160522460
+    },
+    "openclaw-tavily-search": {
+      "version": "0.1.0",
+      "installedAt": 1774168142068
+    },
+    "age-transformation": {
+      "version": "0.1.0",
+      "installedAt": 1774171622354
+    },
+    "browser-automation": {
+      "version": "1.0.1",
+      "installedAt": 1774184162092
+    }
+  }
+}
